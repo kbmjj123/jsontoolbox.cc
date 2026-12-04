@@ -5,6 +5,7 @@ export const useSiteSeo = () => {
 	const {
 		umamiAnalyticsId,
 		siteVerification,
+		ads
 	} = config.public
 
 	// 搜索引擎站点验证 (Meta Tags)
@@ -36,7 +37,14 @@ export const useSiteSeo = () => {
 		'data-website-id'?: string
 		'data-host-url'?: string
 	}
-
+	// 谷歌广告脚本
+		if (ads?.googleAdSenseId ) {
+			scripts.push({
+				src: `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ads.googleAdSenseId}`,
+				async: true,
+				crossorigin: 'anonymous',
+			})
+		}
 	const customScripts = computed(() => {
 		const scripts: ScriptEntry[] = []
 

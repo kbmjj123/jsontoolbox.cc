@@ -136,6 +136,10 @@ export default defineNuxtConfig({
         baidu: '',
         yandex: '',
       },
+      ads: {
+				enable: '',
+        googleAdSenseId: ''
+      }
     }
   },
   modules: [
