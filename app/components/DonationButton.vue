@@ -20,9 +20,11 @@ const showQrModal = ref(false)
 
 const baseClass = 'group inline-flex items-center justify-center gap-2 rounded-full transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:ring-offset-2 dark:ring-offset-surface-950'
 
+// 用运行时绑定：模板里的静态 src 会被 Vite 转成构建期 import，
+// 对应文件缺失时 Rollup 会解析失败
 const qrImages = reactive({
-  wechat: { error: false },
-  alipay: { error: false }
+  wechat: { src: '/qr/wechat-pay.png', error: false },
+  alipay: { src: '/qr/alipay.png', error: false }
 })
 
 function onImgError(type: 'wechat' | 'alipay') {
@@ -90,7 +92,7 @@ function onImgError(type: 'wechat' | 'alipay') {
           <div class="flex h-40 w-40 items-center justify-center rounded-xl bg-surface-100 dark:bg-surface-800">
             <img
               v-show="!qrImages.wechat.error"
-              src="/qr/wechat-pay.png"
+              :src="qrImages.wechat.src"
               alt="WeChat Pay"
               class="h-36 w-36 rounded-lg object-cover"
               @error="onImgError('wechat')"
@@ -106,7 +108,7 @@ function onImgError(type: 'wechat' | 'alipay') {
           <div class="flex h-40 w-40 items-center justify-center rounded-xl bg-surface-100 dark:bg-surface-800">
             <img
               v-show="!qrImages.alipay.error"
-              src="/qr/alipay.png"
+              :src="qrImages.alipay.src"
               alt="Alipay"
               class="h-36 w-36 rounded-lg object-cover"
               @error="onImgError('alipay')"
