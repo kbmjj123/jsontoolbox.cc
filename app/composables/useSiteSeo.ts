@@ -37,16 +37,17 @@ export const useSiteSeo = () => {
 		'data-website-id'?: string
 		'data-host-url'?: string
 	}
-	// 谷歌广告脚本
-		if (ads?.googleAdSenseId ) {
+	const customScripts = computed(() => {
+		const scripts: ScriptEntry[] = []
+
+		// 谷歌广告脚本
+		if (ads?.googleAdSenseId) {
 			scripts.push({
 				src: `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ads.googleAdSenseId}`,
 				async: true,
 				crossorigin: 'anonymous',
 			})
 		}
-	const customScripts = computed(() => {
-		const scripts: ScriptEntry[] = []
 
 		if (umamiAnalyticsId) {
 			scripts.push({
