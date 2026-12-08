@@ -93,7 +93,7 @@
         "table_view": "表格视图",
         "view": "查看",
         "convert": "转换",
-        "formats_26": "26 个工具",
+        "tool_count": "31 个工具",
         "runs_in_browser": "在你的浏览器中运行",
         "no_upload": "无需上传"
       }
@@ -125,7 +125,7 @@
         },
         "formats": {
           "title": "一个工具箱，多种格式",
-          "description": "19 个工具，覆盖格式化、校验、查询、对比，以及 JSON 到 CSV、YAML、XML、Excel、HTML、PDF、TypeScript 等的转换——全部在浏览器中完成。"
+          "description": "31 个工具，覆盖格式化、校验、查询、对比，以及 JSON 到 CSV、YAML、XML、Excel、HTML、PDF、TypeScript 等的转换——全部在浏览器中完成。"
         }
       }
     },

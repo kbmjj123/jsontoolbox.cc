@@ -41,7 +41,7 @@ const tokens = computed<Record<string, string>>(() => ({
   '@@TABLE_VIEW@@': t('home.hero.svg.table_view'),
   '@@VIEW@@': t('home.hero.svg.view'),
   '@@CONVERT@@': t('home.hero.svg.convert'),
-  '@@FORMATS_26@@': t('home.hero.svg.formats_26'),
+  '@@TOOL_COUNT@@': t('home.hero.svg.tool_count'),
   '@@RUNS_IN_BROWSER@@': t('home.hero.svg.runs_in_browser'),
   '@@NO_UPLOAD@@': t('home.hero.svg.no_upload'),
 }))

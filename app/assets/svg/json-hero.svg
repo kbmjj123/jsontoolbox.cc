@@ -1416,7 +1416,7 @@
     <g class="ui-font">
       <rect x="469" y="478" width="8" height="8" rx="2" fill="var(--green)" />
       <text x="488" y="488" class="card-title">@@CONVERT@@</text>
-      <text x="598" y="488" class="card-caption">@@FORMATS_26@@</text>
+      <text x="598" y="488" class="card-caption">@@TOOL_COUNT@@</text>
     </g>
 
 
