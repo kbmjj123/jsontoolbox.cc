@@ -53,3 +53,5 @@ packages/json-editor/demo/demo-dist
 # stays public — it is the zh README linked from the root README.md.
 docs/**
 !docs/README.zh-CN.md
+
+data/**

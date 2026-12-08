@@ -92,7 +92,7 @@
         "table_view": "Table View",
         "view": "View",
         "convert": "Convert",
-        "formats_26": "26 tools",
+        "tool_count": "31 tools",
         "runs_in_browser": "Runs in your browser",
         "no_upload": "No upload"
       }
@@ -124,7 +124,7 @@
         },
         "formats": {
           "title": "One toolbox, many formats",
-          "description": "19 tools that format, validate, query, diff, and convert JSON to CSV, YAML, XML, Excel, HTML, PDF, TypeScript and more — all in your browser."
+          "description": "31 tools that format, validate, query, diff, and convert JSON to CSV, YAML, XML, Excel, HTML, PDF, TypeScript and more — all in your browser."
         }
       }
     },

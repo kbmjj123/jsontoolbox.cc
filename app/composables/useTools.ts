@@ -21,7 +21,31 @@ const FEATURED_CONFIG = [
     category: 'format',
   },
   {
+    slug: 'json-schema-generator',
+    category: 'convert',
+  },
+  {
     slug: 'json-to-csv',
+    category: 'convert',
+  },
+  {
+    slug: 'csv-to-json',
+    category: 'convert',
+  },
+  {
+    slug: 'json-to-excel',
+    category: 'convert',
+  },
+  {
+    slug: 'json-to-html',
+    category: 'convert',
+  },
+  {
+    slug: 'json-to-pdf',
+    category: 'convert',
+  },
+  {
+    slug: 'json-to-table',
     category: 'convert',
   },
   {
@@ -29,7 +53,19 @@ const FEATURED_CONFIG = [
     category: 'convert',
   },
   {
+    slug: 'xml-to-json',
+    category: 'convert',
+  },
+  {
+    slug: 'yaml-to-json',
+    category: 'convert',
+  },
+  {
     slug: 'json-to-typescript',
+    category: 'convert',
+  },
+  {
+    slug: 'json-to-code',
     category: 'convert',
   },
   {
@@ -46,6 +82,10 @@ const FEATURED_CONFIG = [
   },
   {
     slug: 'json-repair',
+    category: 'format',
+  },
+  {
+    slug: 'json-escape',
     category: 'format',
   },
   {
