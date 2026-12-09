@@ -29,13 +29,20 @@
       "description": "Convert JSON arrays to CSV online. Preview rows and columns, flatten nested objects, select fields, and download spreadsheet-ready CSV for Excel or Google Sheets. Free and browser-based.",
       "keywords": [
         "json to csv",
-        "convert json to csv",
         "json to csv converter",
-        "json array to csv",
+        "convert json to csv",
         "json to csv online",
+        "json to csv converter online",
+        "online json to csv converter",
+        "json csv converter",
         "json to csv for excel",
         "nested json to csv",
-        "json csv converter"
+        "json array to csv",
+        "how to convert json to csv",
+        "json to csv conversion",
+        "json to csv converter tool",
+        "free json to csv converter",
+        "convert a json file to csv"
       ]
     },
     "features": [
@@ -106,7 +113,7 @@
     "faq": [
       {
         "question": "How do I convert JSON to CSV for Excel?",
-        "answer": "Paste a JSON array of objects or open a JSON file, review the detected columns, and download the generated CSV. If Excel displays non-ASCII characters incorrectly, use a UTF-8 CSV with BOM when available or import the file through Excel's text import workflow and choose UTF-8."
+        "answer": "Paste a JSON array of objects or open a JSON file, review the detected columns, and download the generated CSV. The Encoding menu offers UTF-8 and UTF-8 (BOM), and UTF-8 (BOM) is selected by default — that is the option Excel needs for accented characters and CJK text. You can also import the file through Excel text import and choose UTF-8."
       },
       {
         "question": "What JSON structure works best for CSV conversion?",
@@ -114,7 +121,7 @@
       },
       {
         "question": "Can I convert a JSON object instead of an array?",
-        "answer": "The page is primarily designed for arrays of records. If your data is wrapped in an object such as {\"results\":[...]}, extract the records array before converting. A single object can be treated as one record only if that behavior is supported by the current implementation."
+        "answer": "No. The input must be a top-level JSON array whose elements are all objects. A single object, an empty array, or an array containing arrays is rejected with an error. If your data is wrapped in an object such as {\"results\":[...]}, extract the inner array before converting."
       },
       {
         "question": "Does it support nested JSON objects?",
@@ -122,7 +129,7 @@
       },
       {
         "question": "How are nested arrays handled?",
-        "answer": "A CSV file has rows and columns, so nested arrays do not always have a single natural representation. Depending on the implementation, an array may be serialized into one cell, joined into text, expanded into additional columns, or require a separate transformation."
+        "answer": "With Flatten on (the default), an array of objects becomes indexed columns such as items.0.price, and an array of primitive values is written as a JSON string in one cell. With Flatten off, every nested value, object or array, is serialized with JSON.stringify into a single cell."
       },
       {
         "question": "How are JSON objects with different keys handled?",
@@ -130,7 +137,7 @@
       },
       {
         "question": "Can I choose which JSON fields to export?",
-        "answer": "Yes, if field selection is enabled in the interface. After the columns are detected, select the fields you want to keep and exclude unnecessary or sensitive properties from the CSV output."
+        "answer": "Yes. Field selection is built in: open the field menu above the preview and uncheck any detected column. Only the checked columns appear in the CSV, and clearing every column shows an error instead of producing an empty file."
       },
       {
         "question": "Does the converter support API responses?",
@@ -138,7 +145,7 @@
       },
       {
         "question": "How are commas, quotes, and line breaks escaped?",
-        "answer": "CSV values containing commas, quotation marks, or line breaks must be quoted and escaped according to common CSV rules. Review the preview or open a small test export in your target spreadsheet application before processing a large dataset."
+        "answer": "A value is wrapped in double quotes when it contains the selected delimiter, a double quote, a line break or a carriage return; inner double quotes are doubled. For example, a,b becomes \"a,b\" and a \"quote\" becomes \"a \"\"quote\"\"\". The same rule applies to header names."
       },
       {
         "question": "Can I use the CSV in Google Sheets?",
@@ -150,7 +157,7 @@
       },
       {
         "question": "Can I convert a large JSON file?",
-        "answer": "This page converts small and medium documents (up to 5 MB). Above that it does not try to parse the file — it hands the content over to the Large JSON Explorer, which scans big files in a Web Worker and exports CSV from them. The content is carried over automatically, so you do not upload it twice."
+        "answer": "Files up to 5 MB are converted here. Above that the page stops parsing and offers a hand-off to the Large JSON Explorer, which scans big files in a Web Worker and can export records as CSV. Confirm the prompt and the content is carried over in memory, so you do not need to open the file again."
       },
       {
         "question": "Is my JSON data uploaded to a server?",
@@ -159,6 +166,18 @@
       {
         "question": "Is this a free JSON to CSV converter?",
         "answer": "Yes. You can paste JSON or open a file, review the converted data, and download a CSV without creating an account."
+      },
+      {
+        "question": "How to convert JSON to CSV for Excel without garbled text?",
+        "answer": "Paste a JSON array of objects or open a .json file, check the detected columns, choose the fields to keep, and download. A JSON array to CSV export gives one row per object, so a JSON to CSV conversion is flat by nature: nested objects become dotted column names such as user.name. For nested JSON to CSV work, keep Flatten enabled. You can convert a JSON file to CSV here and convert JSON to CSV online for Excel or Google Sheets in the same pass, with no server round trip."
+      },
+      {
+        "question": "What does flattening do to nested JSON to CSV output?",
+        "answer": "With Flatten on (the default), nested objects become dot-notation columns, arrays of objects become indexed columns such as items.0.price, and arrays of primitives are written as a JSON string in one cell. With it off, every nested value is JSON.stringify'd into a single cell. A JSON CSV converter cannot keep arbitrary depth without a naming rule."
+      },
+      {
+        "question": "Is there a free JSON to CSV converter online with no signup?",
+        "answer": "Yes. This free JSON to CSV converter needs no account. An online JSON to CSV converter like this one runs entirely in your browser: paste or open a file, select fields, pick comma, semicolon or tab, and download converted.csv. If you searched for a JSON to CSV converter tool for Excel, the UTF-8 (BOM) option is already selected by default."
       }
     ],
     "ui": {
@@ -178,7 +197,13 @@
       "option_field_selection": "Select fields",
       "preview_title": "CSV Preview",
       "status_rows": "{count} rows",
-      "status_columns": "{count} columns"
+      "status_columns": "{count} columns",
+      "external_cta_title": "CSV ready? Keep working in TinyCSV",
+      "external_cta_hint": "This opens TinyCSV in a new tab. Copy or download the CSV here first, then paste or open it there — no CSV data is sent with this link.",
+      "external_cta_primary_label": "View CSV as a table",
+      "external_cta_primary_url": "https://tinycsv.com/tools/view-edit/csv-viewer",
+      "external_cta_secondary_label": "Convert CSV to Excel",
+      "external_cta_secondary_url": "https://tinycsv.com/tools/convert/csv-to-excel"
     },
     "article": {
       "title": "How to Convert JSON to CSV for Excel and Google Sheets",
@@ -195,15 +220,21 @@
       "title": "JSON 转 CSV 转换器 — 免费在线工具，适用于 Excel",
       "description": "在线把 JSON 数组转换为 CSV。预览行与列、展平嵌套对象、选择字段，下载可直接用于 Excel 或 Google Sheets 的 CSV。免费、在浏览器中处理。",
       "keywords": [
-        "json转csv",
-        "转换json为csv",
-        "json转csv转换器",
-        "json数组转csv",
-        "在线json转csv",
-        "json转csv用于excel",
-        "嵌套json转csv",
-        "json csv转换工具",
-        "免费json转csv"
+        "JSON 转 CSV",
+        "JSON 转 CSV 转换器",
+        "在线 JSON 转 CSV",
+        "在线 JSON 转 CSV 转换器",
+        "免费的 JSON 转 CSV 转换器",
+        "JSON 数组转 CSV",
+        "JSON 转 CSV 转换",
+        "嵌套 JSON 转 CSV",
+        "JSON CSV 转换器",
+        "把 JSON 文件转成 CSV",
+        "在线把 JSON 转成 CSV",
+        "JSON 文件",
+        "展平",
+        "检测到的列",
+        "converted.csv"
       ]
     },
     "features": [
@@ -274,7 +305,7 @@
     "faq": [
       {
         "question": "如何把 JSON 转换成 Excel 可用的 CSV？",
-        "answer": "粘贴 JSON 对象数组或打开 JSON 文件，检查检测到的列，然后下载生成的 CSV。如果 Excel 显示非 ASCII 字符异常，在提供带 BOM 的 UTF-8 时选择它，或者通过 Excel 的文本导入流程导入文件并选择 UTF-8。"
+        "answer": "粘贴 JSON 对象数组或打开 JSON 文件，检查检测到的列，然后下载生成的 CSV。「编码」下拉框提供 UTF-8 和带 BOM 的 UTF-8，默认已选带 BOM 的 UTF-8——Excel 正确显示带重音字符和中文需要它。也可以走 Excel 的文本导入流程并选择 UTF-8。"
       },
       {
         "question": "哪种 JSON 结构最适合转换为 CSV？",
@@ -282,7 +313,7 @@
       },
       {
         "question": "可以转换 JSON 对象而不是数组吗？",
-        "answer": "本页面主要面向记录数组。如果数据被 {\"results\":[...]} 这样的对象包着，先取出里面的记录数组再转换。只有当当前实现支持时，单个对象才会被当作一条记录。"
+        "answer": "不可以。输入必须是顶层 JSON 数组，且每个元素都是对象。单个对象、空数组、或含数组的数组都会被报错拒绝。如果数据被 {\"results\":[...]} 这样的对象包着，先取出里面的数组再转换。"
       },
       {
         "question": "支持嵌套 JSON 对象吗？",
@@ -290,7 +321,7 @@
       },
       {
         "question": "嵌套数组怎么处理？",
-        "answer": "CSV 只有行和列，嵌套数组不一定有唯一自然的表示方式。根据实现不同，数组可能被序列化到一个单元格、拼接成文本、展开成额外的列，或者需要单独转换。"
+        "answer": "开启「展平」（默认）时，对象数组会变成 items.0.price 这样带序号的列，基础类型数组写成一个 JSON 字符串放在单元格里；关闭「展平」时，所有嵌套值（对象或数组）都会用 JSON.stringify 序列化到单个单元格。"
       },
       {
         "question": "键不同的 JSON 对象怎么处理？",
@@ -298,7 +329,7 @@
       },
       {
         "question": "可以选择导出哪些 JSON 字段吗？",
-        "answer": "可以，前提是界面里有字段选择。检测到列之后，勾选要保留的字段，把不需要或敏感的属性排除在 CSV 之外。"
+        "answer": "可以。字段选择是内置功能：打开预览上方的字段菜单，取消勾选不需要的列即可。只有勾选的列会写进 CSV；全部取消时会报错，不会生成空文件。"
       },
       {
         "question": "支持 API 响应吗？",
@@ -306,7 +337,7 @@
       },
       {
         "question": "逗号、引号和换行怎么转义？",
-        "answer": "包含逗号、引号或换行的 CSV 值必须按通用 CSV 规则加引号并转义。处理大数据集之前，先查看预览，或在目标表格软件里打开一份小样本测试。"
+        "answer": "当单元格值包含所选分隔符、双引号、换行或回车时，会用双引号包起来，内部双引号写成两个。例如 a,b 变成 \"a,b\"，a \"quote\" 变成 \"a \"\"quote\"\"\"。列名同样按这条规则处理。"
       },
       {
         "question": "可以在 Google Sheets 里使用这个 CSV 吗？",
@@ -318,7 +349,7 @@
       },
       {
         "question": "可以转换大 JSON 文件吗？",
-        "answer": "本页面处理中小体量的文档（5 MB 以内）。超过这个规模不会再尝试解析，而是把内容交给「大文件 JSON 查看器」，由它在 Web Worker 中扫描并导出 CSV。内容会自动带过去，你不需要重新上传。"
+        "answer": "5 MB 以内的文件在本页转换。超过后本页不再解析，而是提示你转交给「大文件 JSON 查看器」：它在 Web Worker 里扫描大文件，并可以把记录导出为 CSV。确认提示后内容会在内存中带过去，不需要重新打开文件。"
       },
       {
         "question": "我的 JSON 数据会上传到服务器吗？",
@@ -327,6 +358,18 @@
       {
         "question": "这是一个免费的 JSON 转 CSV 转换器吗？",
         "answer": "是的。你可以粘贴 JSON 或打开文件、查看转换结果并下载 CSV，无需创建账号。"
+      },
+      {
+        "question": "怎么把 JSON 转换成 Excel 能用的 CSV，且中文不乱码？",
+        "answer": "粘贴 JSON 对象数组或打开 .json 文件，检查检测到的列，勾选要保留的字段，然后下载。JSON 数组转 CSV 时一个对象就是一行，所以 JSON 转 CSV 转换天然是扁平的：嵌套对象会变成 user.name 这样的点号列名。处理嵌套 JSON 转 CSV 时保持「展平」开启。你可以在这里把 JSON 文件转成 CSV，也可以在线把 JSON 转成 CSV 供 Excel 或 Google Sheets 使用，全程不经过服务器。"
+      },
+      {
+        "question": "展平对嵌套 JSON 转 CSV 的结果有什么影响？",
+        "answer": "开启「展平」（默认开启）时，嵌套对象变成点号列名，对象数组变成 items.0.price 这样的带序号列名，基础类型数组写成一个 JSON 字符串放在单元格里；关闭时，所有嵌套值都会被 JSON.stringify 塞进一个单元格。JSON CSV 转换器不可能在没有命名规则的情况下保留任意层级。"
+      },
+      {
+        "question": "有免费、不用注册的在线 JSON 转 CSV 转换器吗？",
+        "answer": "有。这个免费的 JSON 转 CSV 转换器不需要账号。在线 JSON 转 CSV 转换器完全在浏览器本地运行：粘贴或打开文件，选择字段，选逗号、分号或制表符，再下载 converted.csv。带 BOM 的 UTF-8 已经是默认选项，适合 Excel 打开中文和带重音字符的数据。"
       }
     ],
     "ui": {
@@ -346,7 +389,13 @@
       "option_field_selection": "选择字段",
       "preview_title": "CSV 预览",
       "status_rows": "{count} 行",
-      "status_columns": "{count} 列"
+      "status_columns": "{count} 列",
+      "external_cta_title": "CSV 已生成？去 TinyCSV 继续处理",
+      "external_cta_hint": "会在新标签页打开 TinyCSV。先在这里复制或下载 CSV，再到那边粘贴或打开；这个链接不会带上你的 CSV 数据。",
+      "external_cta_primary_label": "按表格查看 CSV",
+      "external_cta_primary_url": "https://tinycsv.com/zh/tools/view-edit/csv-viewer",
+      "external_cta_secondary_label": "CSV 转 Excel",
+      "external_cta_secondary_url": "https://tinycsv.com/zh/tools/convert/csv-to-excel"
     },
     "article": {
       "title": "如何把 JSON 转换为 Excel 和 Google Sheets 可用的 CSV",
@@ -364,13 +413,20 @@
       "description": "Wandle JSON-Arrays online in CSV um. Zeige Zeilen und Spalten an, glätte verschachtelte Objekte, wähle Felder aus und lade tabellenfertiges CSV für Excel oder Google Sheets herunter. Kostenlos und browserbasiert.",
       "keywords": [
         "json to csv",
-        "convert json to csv",
         "json to csv converter",
-        "json array to csv",
+        "convert json to csv",
         "json to csv online",
+        "json to csv converter online",
+        "online json to csv converter",
+        "json csv converter",
         "json to csv for excel",
         "nested json to csv",
-        "json csv converter"
+        "json array to csv",
+        "how to convert json to csv",
+        "json to csv conversion",
+        "json to csv converter tool",
+        "free json to csv converter",
+        "convert a json file to csv"
       ]
     },
     "features": [
@@ -441,7 +497,7 @@
     "faq": [
       {
         "question": "Wie konvertiere ich JSON für Excel in CSV?",
-        "answer": "Füge ein JSON-Array von Objekten ein oder öffne eine .json-Datei, prüfe die erkannten Spalten und lade die erzeugte CSV herunter. Wenn Excel Nicht-ASCII-Zeichen falsch darstellt, verwende eine UTF-8-CSV mit BOM, sofern verfügbar, oder importiere die Datei über den Textimport von Excel und wähle UTF-8."
+        "answer": "Füge ein JSON-Array von Objekten ein oder öffne eine JSON-Datei, prüfe die erkannten Spalten und lade die erzeugte CSV herunter. Das Menü Kodierung bietet UTF-8 und UTF-8 (BOM), wobei UTF-8 (BOM) vorausgewählt ist — genau das braucht Excel für Akzente und CJK-Text. Alternativ importierst du die Datei über den Textimport von Excel und wählst UTF-8."
       },
       {
         "question": "Welche JSON-Struktur eignet sich am besten für die CSV-Konvertierung?",
@@ -449,7 +505,7 @@
       },
       {
         "question": "Kann ich ein JSON-Objekt statt eines Arrays umwandeln?",
-        "answer": "Die Seite ist in erster Linie für Arrays von Datensätzen konzipiert. Wenn deine Daten in ein Objekt wie {\"results\":[...]} eingepackt sind, extrahiere das Datensatz-Array vor der Umwandlung. Ein einzelnes Objekt kann nur dann als ein Datensatz behandelt werden, wenn das von der aktuellen Implementierung unterstützt wird."
+        "answer": "Nein. Die Eingabe muss ein JSON-Array auf oberster Ebene sein, dessen Elemente alle Objekte sind. Ein einzelnes Objekt, ein leeres Array oder ein Array mit Arrays werden mit einer Fehlermeldung abgelehnt. Wenn deine Daten in ein Objekt wie {\"results\":[...]} eingepackt sind, extrahiere das innere Array vorher."
       },
       {
         "question": "Unterstützt es verschachtelte JSON-Objekte?",
@@ -457,7 +513,7 @@
       },
       {
         "question": "Wie werden verschachtelte Arrays behandelt?",
-        "answer": "Eine CSV-Datei hat Zeilen und Spalten, daher haben verschachtelte Arrays nicht immer eine eindeutige Darstellung. Je nach Implementierung kann ein Array in eine Zelle serialisiert, zu Text zusammengefügt, auf zusätzliche Spalten verteilt oder muss separat umgewandelt werden."
+        "answer": "Mit aktiviertem Flatten (Standard) wird ein Objekt-Array zu indizierten Spalten wie items.0.price, und ein Array aus Primitivwerten wird als JSON-String in eine Zelle geschrieben. Ohne Flatten wird jeder verschachtelte Wert, Objekt oder Array, per JSON.stringify in eine einzelne Zelle serialisiert."
       },
       {
         "question": "Wie werden JSON-Objekte mit unterschiedlichen Schlüsseln behandelt?",
@@ -465,7 +521,7 @@
       },
       {
         "question": "Kann ich auswählen, welche JSON-Felder exportiert werden?",
-        "answer": "Ja, wenn die Feldauswahl in der Oberfläche aktiviert ist. Nachdem die Spalten erkannt wurden, wähle die Felder aus, die du behalten möchtest, und schließe unnötige oder sensible Eigenschaften von der CSV-Ausgabe aus."
+        "answer": "Ja. Die Feldauswahl ist eingebaut: Öffne das Feldmenü über der Vorschau und deaktiviere die Spalten, die du nicht brauchst. Nur die aktivierten Spalten landen in der CSV; werden alle abgewählt, erscheint eine Fehlermeldung statt einer leeren Datei."
       },
       {
         "question": "Unterstützt der Konverter API-Antworten?",
@@ -473,7 +529,7 @@
       },
       {
         "question": "Wie werden Kommas, Anführungszeichen und Zeilenumbrüche maskiert?",
-        "answer": "CSV-Werte, die Kommas, Anführungszeichen oder Zeilenumbrüche enthalten, müssen nach gängigen CSV-Regeln maskiert und in Anführungszeichen gesetzt werden. Prüfe die Vorschau oder öffne einen kleinen Testexport in deiner Ziel-Tabellenanwendung, bevor du einen großen Datensatz verarbeitest."
+        "answer": "Ein Wert wird in doppelte Anführungszeichen gesetzt, wenn er das gewählte Trennzeichen, ein doppeltes Anführungszeichen, einen Zeilenumbruch oder einen Wagenrücklauf enthält; innere Anführungszeichen werden verdoppelt. Aus a,b wird \"a,b\" und aus a \"quote\" wird \"a \"\"quote\"\"\". Dieselbe Regel gilt für Spaltennamen."
       },
       {
         "question": "Kann ich die CSV in Google Sheets verwenden?",
@@ -485,7 +541,7 @@
       },
       {
         "question": "Kann ich eine große JSON-Datei umwandeln?",
-        "answer": "Diese Seite wandelt kleine und mittlere Dokumente um (bis 5 MB). Darüber versucht sie nicht, die Datei zu parsen — sie übergibt den Inhalt an den Large JSON Explorer, der große Dateien in einem Web Worker scannt und daraus CSV exportiert. Der Inhalt wird automatisch übernommen, sodass du ihn nicht zweimal hochladen musst."
+        "answer": "Dateien bis 5 MB werden hier umgewandelt. Darüber stoppt die Seite das Parsen und bietet dir die Übergabe an den Large JSON Explorer an, der große Dateien in einem Web Worker scannt und Datensätze als CSV exportieren kann. Bestätigst du den Hinweis, wird der Inhalt im Speicher übernommen — du musst die Datei nicht erneut öffnen."
       },
       {
         "question": "Werden meine JSON-Daten auf einen Server hochgeladen?",
@@ -494,6 +550,18 @@
       {
         "question": "Ist dies ein kostenloser JSON-zu-CSV-Konverter?",
         "answer": "Ja. Du kannst JSON einfügen oder eine Datei öffnen, die umgewandelten Daten prüfen und eine CSV herunterladen, ohne ein Konto zu erstellen."
+      },
+      {
+        "question": "Wie konvertiere ich JSON für Excel in CSV, ohne dass Zeichen verstümmelt werden?",
+        "answer": "Füge ein JSON-Array von Objekten ein oder öffne eine .json-Datei, prüfe die erkannten Spalten, wähle die Felder aus und lade die Datei herunter. Bei einem JSON-Array-zu-CSV-Export wird jedes Objekt zu einer Zeile, daher ist eine JSON-zu-CSV-Konvertierung von Natur aus flach: Verschachtelte Objekte werden zu Spaltennamen mit Punkten wie user.name. Für verschachteltes JSON zu CSV lässt du Flatten aktiviert. Du kannst eine JSON-Datei zu CSV konvertieren oder JSON online zu CSV für Excel und Google Sheets umwandeln, ohne dass Daten den Browser verlassen."
+      },
+      {
+        "question": "Was bewirkt das Flattening bei verschachteltem JSON zu CSV?",
+        "answer": "Mit aktiviertem Flatten (Standard) werden verschachtelte Objekte zu punktgetrennten Spalten, Objekt-Arrays zu indizierten Spalten wie items.0.price und Arrays aus Primitiven zu einem JSON-String in einer Zelle. Ohne Flatten wird jeder verschachtelte Wert per JSON.stringify in eine einzelne Zelle geschrieben. Ein JSON-CSV-Konverter kann beliebige Tiefe ohne Namensregel nicht erhalten."
+      },
+      {
+        "question": "Gibt es einen kostenlosen Online-JSON-zu-CSV-Konverter ohne Anmeldung?",
+        "answer": "Ja. Dieser kostenlose JSON-zu-CSV-Konverter braucht kein Konto. Ein Online-JSON-zu-CSV-Konverter wie dieser läuft vollständig im Browser: Füge eine Datei ein oder öffne sie, wähle Felder sowie Komma, Semikolon oder Tab als Trennzeichen und lade converted.csv herunter. UTF-8 mit BOM ist bereits vorausgewählt, damit Excel chinesische Zeichen und Akzente korrekt anzeigt."
       }
     ],
     "ui": {
@@ -513,7 +581,13 @@
       "option_field_selection": "Felder auswählen",
       "preview_title": "CSV-Vorschau",
       "status_rows": "{count} Zeilen",
-      "status_columns": "{count} Spalten"
+      "status_columns": "{count} Spalten",
+      "external_cta_title": "CSV fertig? In TinyCSV weiterarbeiten",
+      "external_cta_hint": "TinyCSV wird in einem neuen Tab geöffnet. Kopiere die CSV hier oder lade sie herunter und füge sie anschließend dort ein oder öffne sie. Dieser Link überträgt keine CSV-Daten.",
+      "external_cta_primary_label": "CSV als Tabelle ansehen",
+      "external_cta_primary_url": "https://tinycsv.com/tools/view-edit/csv-viewer",
+      "external_cta_secondary_label": "CSV in Excel umwandeln",
+      "external_cta_secondary_url": "https://tinycsv.com/tools/convert/csv-to-excel"
     },
     "article": {
       "title": "JSON für Excel und Google Sheets in CSV umwandeln",
