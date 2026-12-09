@@ -1,0 +1,321 @@
+<svg
+  width="1200"
+  height="630"
+  viewBox="0 0 1200 630"
+  xmlns="http://www.w3.org/2000/svg"
+  role="img"
+  aria-labelledby="svg-title svg-description"
+>
+  <title id="svg-title">JSON String to JSON: Parse, Stringify, Escape and Unescape</title>
+  <desc id="svg-description">
+    A JsonToolBox developer guide cover showing the three representations of the same data: a JSON document, a quoted JSON string literal with escaped quotes, and an escaped string field from a log.
+  </desc>
+
+  <style>
+    :root {
+      --bg-color: #f8fafc;
+      --line-color: #e2e8f0;
+      --brace-color: #0284c7;
+      --title-color: #0f172a;
+      --subtitle-color: #475569;
+      --brand-color: #64748b;
+      --card-bg: #ffffff;
+      --card-border: #e2e8f0;
+      --key-color: #0369a1;
+      --value-color: #334155;
+      --punct-color: #94a3b8;
+      --escape-color: #b45309;
+      --strip-color: #475569;
+    }
+
+    :root.dark {
+      --bg-color: #0f172a;
+      --line-color: #1e293b;
+      --brace-color: #38bdf8;
+      --title-color: #e2e8f0;
+      --subtitle-color: #94a3b8;
+      --brand-color: #94a3b8;
+      --card-bg: #111c33;
+      --card-border: #1e293b;
+      --key-color: #7dd3fc;
+      --value-color: #cbd5e1;
+      --punct-color: #64748b;
+      --escape-color: #fcd34d;
+      --strip-color: #94a3b8;
+    }
+  </style>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="var(--bg-color)" />
+
+  <!-- Decorative code-like background lines -->
+  <g fill="var(--line-color)" opacity="0.6">
+    <rect x="72" y="56" width="188" height="14" rx="4" />
+    <rect x="72" y="86" width="140" height="14" rx="4" />
+    <rect x="72" y="116" width="172" height="14" rx="4" />
+
+    <rect x="940" y="56" width="184" height="14" rx="4" />
+    <rect x="986" y="86" width="140" height="14" rx="4" />
+    <rect x="954" y="116" width="170" height="14" rx="4" />
+  </g>
+
+  <!-- Big JSON braces -->
+  <text
+    x="74"
+    y="416"
+    font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+    font-size="190"
+    font-weight="600"
+    fill="var(--brace-color)"
+    opacity="0.18"
+  >{</text>
+  <text
+    x="1000"
+    y="416"
+    font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+    font-size="190"
+    font-weight="600"
+    fill="var(--brace-color)"
+    opacity="0.18"
+  >}</text>
+
+  <!-- Eyebrow -->
+  <text
+    x="600"
+    y="94"
+    text-anchor="middle"
+    font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    font-size="22"
+    font-weight="700"
+    letter-spacing="6"
+    fill="#0284c7"
+  >STRING GUIDE</text>
+
+  <!-- Title -->
+  <text
+    x="600"
+    y="166"
+    text-anchor="middle"
+    font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    font-size="58"
+    font-weight="750"
+    fill="var(--title-color)"
+  >JSON String to JSON</text>
+
+  <!-- Subtitle -->
+  <text
+    x="600"
+    y="216"
+    text-anchor="middle"
+    font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    font-size="25"
+    fill="var(--subtitle-color)"
+  >Parse, stringify, escape and unescape one layer at a time</text>
+
+  <!-- Card 1: JSON document -->
+  <g transform="translate(72 270)">
+    <rect x="0" y="0" width="316" height="218" rx="20" fill="var(--card-bg)" stroke="#93c5fd" stroke-width="2" />
+    <rect x="0" y="0" width="316" height="44" rx="20" fill="#eff6ff" />
+    <rect x="0" y="22" width="316" height="22" fill="#eff6ff" />
+    <circle cx="28" cy="22" r="6" fill="#3b82f6" />
+    <text
+      x="46"
+      y="29"
+      font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+      font-size="15"
+      font-weight="700"
+      fill="#1d4ed8"
+    >JSON document</text>
+
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18">
+      <text x="28" y="82"><tspan fill="var(--punct-color)">{ </tspan><tspan fill="var(--key-color)">"name"</tspan><tspan fill="var(--punct-color)">: </tspan><tspan fill="var(--value-color)">"Alice"</tspan><tspan fill="var(--punct-color)"> }</tspan></text>
+    </g>
+
+    <text
+      x="28"
+      y="132"
+      font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+      font-size="14"
+      fill="var(--subtitle-color)"
+    >A real JSON value</text>
+    <text
+      x="28"
+      y="158"
+      font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+      font-size="14"
+      fill="var(--subtitle-color)"
+    >Ready to parse</text>
+
+    <rect x="28" y="180" width="98" height="26" rx="13" fill="#dbeafe" />
+    <text
+      x="77"
+      y="198"
+      text-anchor="middle"
+      font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+      font-size="13"
+      font-weight="700"
+      fill="#1d4ed8"
+    >JSON value</text>
+  </g>
+
+  <!-- Arrow 1: stringify / parse -->
+  <g>
+    <path d="M398 356 H432" fill="none" stroke="#93c5fd" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-blue)" />
+    <path d="M432 396 H398" fill="none" stroke="#93c5fd" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-blue)" />
+    <text
+      x="415"
+      y="330"
+      text-anchor="middle"
+      font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+      font-size="13"
+      fill="#0284c7"
+    >stringify</text>
+    <text
+      x="415"
+      y="418"
+      text-anchor="middle"
+      font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+      font-size="13"
+      fill="#0284c7"
+    >parse</text>
+  </g>
+
+  <!-- Card 2: JSON string literal -->
+  <g transform="translate(442 270)">
+    <rect x="0" y="0" width="316" height="218" rx="20" fill="var(--card-bg)" stroke="#c4b5fd" stroke-width="2" />
+    <rect x="0" y="0" width="316" height="44" rx="20" fill="#f5f3ff" />
+    <rect x="0" y="22" width="316" height="22" fill="#f5f3ff" />
+    <circle cx="28" cy="22" r="6" fill="#8b5cf6" />
+    <text
+      x="46"
+      y="29"
+      font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+      font-size="15"
+      font-weight="700"
+      fill="#6d28d9"
+    >JSON string literal</text>
+
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18">
+      <text x="28" y="82"><tspan fill="var(--punct-color)">"</tspan><tspan fill="var(--escape-color)">{\"name\":\"Alice\"}</tspan><tspan fill="var(--punct-color)">"</tspan></text>
+    </g>
+
+    <text
+      x="28"
+      y="132"
+      font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+      font-size="14"
+      fill="var(--subtitle-color)"
+    >One string holding JSON text</text>
+    <text
+      x="28"
+      y="158"
+      font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+      font-size="14"
+      fill="var(--subtitle-color)"
+    >Unwrap one layer</text>
+
+    <rect x="28" y="180" width="126" height="26" rx="13" fill="#ede9fe" />
+    <text
+      x="91"
+      y="198"
+      text-anchor="middle"
+      font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+      font-size="13"
+      font-weight="700"
+      fill="#6d28d9"
+    >escaped text</text>
+  </g>
+
+  <!-- Arrow 2: escape / unescape -->
+  <g>
+    <path d="M768 356 H802" fill="none" stroke="#c4b5fd" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-purple)" />
+    <path d="M802 396 H768" fill="none" stroke="#c4b5fd" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-purple)" />
+    <text
+      x="785"
+      y="330"
+      text-anchor="middle"
+      font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+      font-size="13"
+      fill="#7c3aed"
+    >escape</text>
+    <text
+      x="785"
+      y="418"
+      text-anchor="middle"
+      font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+      font-size="13"
+      fill="#7c3aed"
+    >unescape</text>
+  </g>
+
+  <!-- Card 3: escaped log field -->
+  <g transform="translate(812 270)">
+    <rect x="0" y="0" width="316" height="218" rx="20" fill="var(--card-bg)" stroke="#fcd34d" stroke-width="2" />
+    <rect x="0" y="0" width="316" height="44" rx="20" fill="#fffbeb" />
+    <rect x="0" y="22" width="316" height="22" fill="#fffbeb" />
+    <circle cx="28" cy="22" r="6" fill="#f59e0b" />
+    <text
+      x="46"
+      y="29"
+      font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+      font-size="15"
+      font-weight="700"
+      fill="#b45309"
+    >log field</text>
+
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18">
+      <text x="28" y="82"><tspan fill="var(--punct-color)">"</tspan><tspan fill="var(--escape-color)">payload=\\\"{...}\\\"</tspan><tspan fill="var(--punct-color)">"</tspan></text>
+    </g>
+
+    <text
+      x="28"
+      y="132"
+      font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+      font-size="14"
+      fill="var(--subtitle-color)"
+    >More than one layer</text>
+    <text
+      x="28"
+      y="158"
+      font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+      font-size="14"
+      fill="var(--subtitle-color)"
+    >Decode step by step</text>
+
+    <rect x="28" y="180" width="152" height="26" rx="13" fill="#fef3c7" />
+    <text
+      x="104"
+      y="198"
+      text-anchor="middle"
+      font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+      font-size="13"
+      font-weight="700"
+      fill="#b45309"
+    >double escaped</text>
+  </g>
+
+  <!-- Bottom strip -->
+  <g font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" font-weight="600">
+    <rect x="252" y="524" width="696" height="40" rx="20" fill="#f1f5f9" stroke="var(--card-border)" stroke-width="2" />
+    <text x="600" y="550" text-anchor="middle" fill="#475569">Same data · different string layers · one operation per layer</text>
+  </g>
+
+  <!-- Brand / site name -->
+  <text
+    x="600"
+    y="600"
+    text-anchor="middle"
+    font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    font-size="18"
+    fill="var(--brand-color)"
+  >JsonToolBox · Developer Guide</text>
+
+  <defs>
+    <marker id="arrow-blue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 z" fill="#93c5fd" />
+    </marker>
+    <marker id="arrow-purple" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 z" fill="#c4b5fd" />
+    </marker>
+  </defs>
+</svg>

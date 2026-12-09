@@ -160,6 +160,18 @@
       {
         "question": "Is this a free JSON to XML converter?",
         "answer": "Yes. You can paste or open JSON, configure the available XML options, and copy or download the output without creating an account."
+      },
+      {
+        "question": "How do I convert JSON to XML online?",
+        "answer": "Paste your JSON or open a .json file, set the root element and the array item element name, then copy or download the result. This online JSON to XML converter writes UTF-8 XML with escaped text values and an optional XML declaration. You can choose 2-space or 4-space indentation before exporting."
+      },
+      {
+        "question": "How are JSON arrays named in the XML output?",
+        "answer": "JSON arrays have no element name of their own, so JSON array to XML conversion needs a naming rule. Set Array item element to the name you want repeated: an array of products becomes repeated <product> elements instead of the default <item>. Nested objects become nested elements, and keys with spaces or punctuation are sanitized into valid XML names."
+      },
+      {
+        "question": "Is this a free JSON to XML tool that keeps my data local?",
+        "answer": "Yes. This free JSON to XML tool runs entirely in the browser: no upload, no account, and no server-side conversion. It is a generic JSON to XML converter, not a schema-aware mapper, so check the output against your target XSD or SOAP envelope before using it in production."
       }
     ],
     "ui": {
@@ -195,14 +207,17 @@
       "title": "JSON 转 XML 转换器 — 免费在线工具",
       "description": "免费在线将 JSON 转换为 XML。自定义根元素与数组元素名，转义特殊字符，选择是否包含 XML 声明，然后复制或下载结果。浏览器本地处理，无需注册账号。",
       "keywords": [
-        "json转xml",
-        "json转xml转换器",
-        "转换json为xml",
-        "在线json转xml",
-        "json转xml工具",
-        "免费json转xml",
-        "json数组转xml",
-        "json生成xml"
+        "JSON 转 XML",
+        "在线 JSON 转 XML",
+        "JSON 转 XML 转换器",
+        "JSON 转 XML 工具",
+        "免费的 JSON 转 XML 工具",
+        "JSON 数组转成 XML",
+        "JSON 转 XML 数组",
+        "根元素名",
+        "数组元素名",
+        "UTF-8",
+        "XML 声明"
       ]
     },
     "ui": {
@@ -351,6 +366,18 @@
       {
         "question": "这个 JSON 转 XML 转换器免费吗？",
         "answer": "免费，且无需注册账号。你可以粘贴 JSON 或打开文件，生成并复制或下载 XML。"
+      },
+      {
+        "question": "怎么在线把 JSON 转成 XML？",
+        "answer": "粘贴 JSON 或打开 .json 文件，设置根元素名和数组元素名，然后复制或下载结果。这个在线 JSON 转 XML 转换器输出 UTF-8 的 XML，文本值会转义，XML 声明可选；导出前还能选 2 空格或 4 空格缩进。"
+      },
+      {
+        "question": "JSON 数组转成 XML 时元素名怎么定？",
+        "answer": "JSON 数组本身没有元素名，所以 JSON 转 XML 数组需要一个命名规则。把数组项元素名改成你想要的名字：产品数组就会变成重复的 <product> 元素，而不是默认的 <item>。嵌套对象会变成嵌套元素，带空格或标点的键名会被处理成合法的 XML 名称。"
+      },
+      {
+        "question": "这个免费的 JSON 转 XML 工具会上传数据吗？",
+        "answer": "不会。这个免费的 JSON 转 XML 工具完全在浏览器里运行，不上传、不用注册，也没有服务端转换。它是通用的 JSON 转 XML 转换器，不是按 schema 映射的工具，正式使用前请拿目标 XSD 或 SOAP 信封核对一遍输出。"
       }
     ],
     "article": {
@@ -506,6 +533,18 @@
       {
         "question": "Ist dies ein kostenloser JSON-zu-XML-Konverter?",
         "answer": "Ja. Du kannst JSON einfügen oder öffnen, die verfügbaren XML-Optionen konfigurieren und die Ausgabe kopieren oder herunterladen, ohne ein Konto zu erstellen."
+      },
+      {
+        "question": "Wie konvertiere ich JSON online zu XML?",
+        "answer": "Füge dein JSON ein oder öffne eine .json-Datei, lege das Root-Element und den Namen für Array-Elemente fest und kopiere oder lade das Ergebnis herunter. Dieser Online-JSON-zu-XML-Konverter schreibt UTF-8-XML mit maskierten Textwerten und optionaler XML-Deklaration; vor dem Export wählst du zwei oder vier Leerzeichen Einrückung."
+      },
+      {
+        "question": "Wie werden JSON-Arrays im XML benannt?",
+        "answer": "JSON-Arrays haben keinen eigenen Elementnamen, daher braucht die Umwandlung von JSON-Arrays zu XML eine Namensregel. Setze das Feld für Array-Elemente auf den gewünschten Namen: Aus einem Produkt-Array werden wiederholte <product>-Elemente statt des Standardwerts <item>. Verschachtelte Objekte werden zu verschachtelten Elementen, und Schlüssel mit Leerzeichen oder Satzzeichen werden in gültige XML-Namen umgewandelt."
+      },
+      {
+        "question": "Lädt dieses kostenlose JSON-zu-XML-Tool Daten hoch?",
+        "answer": "Nein. Dieses kostenlose JSON-zu-XML-Tool läuft vollständig im Browser: kein Upload, kein Konto, keine serverseitige Konvertierung. Es ist ein generischer JSON-zu-XML-Konverter und kein schema-bewusster Mapper; prüfe die Ausgabe daher vor dem produktiven Einsatz gegen dein Ziel-XSD oder den SOAP-Umschlag."
       }
     ],
     "ui": {

@@ -30,7 +30,9 @@
         "csv to json array",
         "csv to json converter online",
         "free csv to json",
-        "tsv to json"
+        "tsv to json",
+        "online csv to json converter",
+        "csv json converter"
       ]
     },
     "ui": {
@@ -138,7 +140,7 @@
       },
       {
         "question": "Which delimiters are supported?",
-        "answer": "The page can support comma, semicolon, tab, and pipe delimiters when those options are implemented. Use manual selection when the file contains ambiguous data, and treat auto-detection as a convenience rather than a guarantee."
+        "answer": "Comma, semicolon, tab (TSV) and pipe are available in the Delimiter menu, plus Auto, which counts separators outside quoted fields. Use manual selection when the data is ambiguous; auto-detection is a convenience, not a guarantee."
       },
       {
         "question": "Can I convert a TSV file to JSON?",
@@ -146,7 +148,7 @@
       },
       {
         "question": "What happens if the CSV has no header row?",
-        "answer": "Disable First row is header. The converter then generates property names such as column0, column1, or another documented naming convention. Generated names are functional but less descriptive than real headers."
+        "answer": "Disable First row is header. The converter then generates property names column_1, column_2 and so on, numbered from 1. Empty header cells get the same generated names. They work, but are less descriptive than real headers."
       },
       {
         "question": "Does it infer numbers and booleans?",
@@ -162,15 +164,15 @@
       },
       {
         "question": "What happens when rows have different column counts?",
-        "answer": "The parser may report an error, pad missing cells, or ignore extra values depending on its configuration. Review the row preview and error message before using the output, especially when the input contains malformed or manually edited records."
+        "answer": "Conversion still runs: missing cells are padded with empty strings (or null when Empty as null is on), extra values are ignored, and a warning reports the inconsistent rows. The preview highlights those rows. Fix the source before using the output when the data was edited by hand."
       },
       {
         "question": "Can CSV columns become nested JSON properties?",
-        "answer": "The default output is usually a flat array of objects. Some converters support nested keys such as user.name or a separate mapping mode, but this page should not promise nested JSON unless that behavior is implemented explicitly."
+        "answer": "No. The output is always a flat array of objects: every CSV column becomes a top-level property, and a header such as user.name stays a single key instead of becoming a nested object. Reshape the array in your own code if the target schema needs nesting."
       },
       {
         "question": "Can I generate JSON Lines instead of a JSON array?",
-        "answer": "This page outputs a JSON array unless a JSONL or NDJSON mode is provided. JSON Lines writes one JSON object per line and is useful for streaming or line-oriented data pipelines."
+        "answer": "No. This page always writes a JSON array and has no JSONL or NDJSON mode. JSON Lines writes one JSON object per line for streaming and line-oriented pipelines; use the JSON to JSONL converter for that format."
       },
       {
         "question": "Can I convert JSON back to CSV?",
@@ -187,6 +189,18 @@
       {
         "question": "Is this a free CSV to JSON converter?",
         "answer": "Yes. You can paste or open delimited data, configure the parser, preview the result, and copy or download JSON without creating an account."
+      },
+      {
+        "question": "What is a CSV to JSON converter, and what does the output look like?",
+        "answer": "A CSV to JSON converter turns each data row into one object in a CSV to JSON array, using the first row as property names. For example, name,age,city followed by two rows becomes an array of two objects with name, age and city keys. People also call it a CSV JSON converter. This page always produces flat objects: it does not split columns into nested properties and does not write JSON Lines."
+      },
+      {
+        "question": "How do I convert a TSV file to JSON online?",
+        "answer": "Open the .tsv file or paste its contents, then choose Tab as the delimiter; Auto usually detects it. TSV to JSON conversion works exactly like CSV: each tab-separated row becomes one object. Semicolon and pipe are available for other delimited exports. The row preview shows the first 10 rows so you can check the split before downloading."
+      },
+      {
+        "question": "Is this a free CSV to JSON converter online that keeps files on my device?",
+        "answer": "Yes. You can convert CSV to JSON online without an upload: paste or open a .csv file, review the row preview, then copy or download converted.json. An online CSV to JSON converter like this one runs entirely in your browser, with no account and no server-side parsing. For the reverse direction, use the JSON to CSV converter for Excel."
       }
     ],
     "article": {
@@ -204,17 +218,19 @@
       "title": "CSV 转 JSON 转换器 — 免费在线工具",
       "description": "在线把 CSV 转换成 JSON。粘贴 CSV 或打开文件，选择分隔符，用第一行作为表头，预览解析结果，下载格式化后的 JSON 数组。免费，在浏览器中运行。",
       "keywords": [
-        "csv转json",
-        "csv json转换器",
-        "转换csv为json",
-        "在线csv转json",
-        "csv转json在线",
-        "csv转json格式",
-        "csv转json数组",
-        "免费csv转json",
-        "csv转json工具",
-        "csv文件转json",
-        "tsv转json"
+        "CSV 转 JSON",
+        "CSV 转 JSON 转换器",
+        "CSV 转 JSON 数组",
+        "在线 CSV 转 JSON",
+        "在线 CSV 转 JSON 转换器",
+        "免费的在线 CSV 转 JSON 转换器",
+        "在线把 CSV 转成 JSON",
+        "TSV 转 JSON",
+        "TSV 文件",
+        "CSV JSON 转换器",
+        "JSON 转 CSV",
+        "行预览",
+        "分隔符"
       ]
     },
     "ui": {
@@ -346,7 +362,7 @@
       },
       {
         "question": "各行列数不一致时会怎样？",
-        "answer": "页面会给出“部分行的列数不一致”的报错，并在预览中高亮异常行。请先根据报错和预览修正输入，再使用输出。手动编辑过的记录尤其容易出现这种情况。"
+        "answer": "转换仍会执行：缺失的单元格补成空字符串（勾选「空值转为 null」时补成 null），多出来的值会被忽略，页面给出警告并在预览中高亮列数异常的行。手动编辑过的数据建议先修正输入再使用输出。"
       },
       {
         "question": "CSV 的列能变成嵌套 JSON 属性吗？",
@@ -371,6 +387,18 @@
       {
         "question": "这是免费的 CSV 转 JSON 转换器吗？",
         "answer": "是的。粘贴或打开分隔符数据、配置解析器、预览结果、复制或下载 JSON，都不需要注册账号。"
+      },
+      {
+        "question": "什么是 CSV 转 JSON 转换器？输出的 JSON 长什么样？",
+        "answer": "CSV 转 JSON 转换器会把每一行数据变成一个 JSON 对象，用第一行当键名，整体组成一个 CSV 转 JSON 数组。例如 name,age,city 加两行数据，会得到两个带 name、age、city 键的对象。也有人叫它 CSV JSON 转换器。这个页面只输出扁平对象，不会把列拆成嵌套属性，也不会输出 JSON Lines。"
+      },
+      {
+        "question": "TSV 文件怎么转成 JSON？",
+        "answer": "打开 .tsv 文件或粘贴内容，把分隔符选成「Tab」；「自动」通常也能识别。TSV 转 JSON 的过程和 CSV 一样：每一行用制表符分隔后变成一个对象。分号和竖线可用于其他分隔符文件。行预览会显示前 10 行，方便先确认拆分是否正确。"
+      },
+      {
+        "question": "这个免费的在线 CSV 转 JSON 转换器会上传文件吗？",
+        "answer": "不会。你可以在线把 CSV 转成 JSON，全程不上传：粘贴或打开 .csv 文件，看一遍行预览，再复制或下载 converted.json。在线 CSV 转 JSON 转换器完全在浏览器本地运行，不用注册，也没有服务端解析。反方向请用 JSON 转 CSV 工具（适用于 Excel）。"
       }
     ],
     "article": {
@@ -395,7 +423,9 @@
         "csv to json array",
         "csv to json converter online",
         "free csv to json",
-        "tsv to json"
+        "tsv to json",
+        "online csv to json converter",
+        "csv json converter"
       ]
     },
     "ui": {
@@ -503,7 +533,7 @@
       },
       {
         "question": "Welche Trenner werden unterstützt?",
-        "answer": "Die Seite kann Komma, Semikolon, Tabulator und Senkrechtstrich als Trennzeichen unterstützen, wenn diese Optionen implementiert sind. Verwende die manuelle Auswahl, wenn die Datei mehrdeutige Daten enthält, und behandle die automatische Erkennung als Annehmlichkeit, nicht als Garantie."
+        "answer": "Komma, Semikolon, Tabulator (TSV) und Senkrechtstrich stehen im Menü Trennzeichen zur Verfügung, dazu Auto, das Trenner außerhalb von Anführungszeichen zählt. Wähle bei mehrdeutigen Daten manuell; die automatische Erkennung ist eine Erleichterung, keine Garantie."
       },
       {
         "question": "Kann ich eine TSV-Datei in JSON umwandeln?",
@@ -511,7 +541,7 @@
       },
       {
         "question": "Was passiert, wenn das CSV keine Kopfzeile hat?",
-        "answer": "Deaktiviere „Erste Zeile ist Kopfzeile“. Der Konverter erzeugt dann Eigenschaftsnamen wie column0, column1 oder eine andere dokumentierte Benennungskonvention. Erzeugte Namen sind funktional, aber weniger aussagekräftig als echte Kopfzeilen."
+        "answer": "Deaktiviere „Erste Zeile ist Kopfzeile“. Der Konverter erzeugt dann Eigenschaftsnamen column_1, column_2 usw., durchnummeriert ab 1. Leere Kopfzellen erhalten dieselben erzeugten Namen. Sie funktionieren, sind aber weniger aussagekräftig als echte Kopfzeilen."
       },
       {
         "question": "Leitet es Zahlen und Booleans ab?",
@@ -527,15 +557,15 @@
       },
       {
         "question": "Was passiert, wenn Zeilen unterschiedliche Spaltenanzahlen haben?",
-        "answer": "Der Parser kann je nach Konfiguration einen Fehler melden, fehlende Zellen auffüllen oder zusätzliche Werte ignorieren. Prüfe die Zeilenvorschau und Fehlermeldung, bevor du die Ausgabe verwendest — insbesondere wenn die Eingabe fehlerhafte oder manuell bearbeitete Datensätze enthält."
+        "answer": "Die Konvertierung läuft trotzdem: Fehlende Zellen werden mit leeren Strings aufgefüllt (bzw. mit null, wenn „Leere als null“ aktiv ist), überzählige Werte werden ignoriert, und eine Warnung nennt die betroffenen Zeilen. Die Vorschau hebt sie hervor."
       },
       {
         "question": "Können CSV-Spalten zu verschachtelten JSON-Eigenschaften werden?",
-        "answer": "Die Standardausgabe ist meist ein flaches Array von Objekten. Manche Konverter unterstützen verschachtelte Schlüssel wie user.name oder einen separaten Zuordnungsmodus, aber diese Seite sollte verschachteltes JSON nur versprechen, wenn dieses Verhalten ausdrücklich implementiert ist."
+        "answer": "Nein. Die Ausgabe ist immer ein flaches Array von Objekten: Jede CSV-Spalte wird zu einer Eigenschaft auf oberster Ebene, und eine Kopfzelle wie user.name bleibt ein einzelner Schlüssel statt eines verschachtelten Objekts. Forme das Array in deinem eigenen Code um, wenn das Zielschema Verschachtelung braucht."
       },
       {
         "question": "Kann ich JSON Lines statt eines JSON-Arrays erzeugen?",
-        "answer": "Diese Seite gibt ein JSON-Array aus, sofern kein JSONL- oder NDJSON-Modus bereitgestellt ist. JSON Lines schreibt ein JSON-Objekt pro Zeile und ist nützlich für Streaming oder zeilenorientierte Datenpipelines."
+        "answer": "Nein. Diese Seite schreibt immer ein JSON-Array und hat keinen JSONL- oder NDJSON-Modus. JSON Lines schreibt ein JSON-Objekt pro Zeile für Streaming und zeilenorientierte Pipelines; nutze dafür den JSON-zu-JSONL-Konverter."
       },
       {
         "question": "Kann ich JSON zurück in CSV umwandeln?",
@@ -552,6 +582,18 @@
       {
         "question": "Ist dies ein kostenloser CSV-zu-JSON-Konverter?",
         "answer": "Ja. Du kannst durch Trennzeichen getrennte Daten einfügen oder öffnen, den Parser konfigurieren, das Ergebnis anzeigen und JSON kopieren oder herunterladen, ohne ein Konto zu erstellen."
+      },
+      {
+        "question": "Was ist ein CSV-zu-JSON-Konverter, und wie sieht die Ausgabe aus?",
+        "answer": "Ein CSV-zu-JSON-Konverter macht aus jeder Datenzeile ein Objekt in einem CSV-zu-JSON-Array und nutzt die erste Zeile als Eigenschaftsnamen. Aus name,age,city und zwei Zeilen werden zwei Objekte mit den Schlüsseln name, age und city. Diese Seite erzeugt immer flache Objekte: Sie zerlegt Spalten nicht in verschachtelte Eigenschaften und schreibt keine JSON Lines."
+      },
+      {
+        "question": "Wie konvertiere ich eine TSV-Datei zu JSON?",
+        "answer": "Öffne die .tsv-Datei oder füge ihren Inhalt ein und wähle Tab als Trennzeichen; Auto erkennt es meist von selbst. TSV-zu-JSON funktioniert genauso wie CSV: Jede Zeile wird zu einem Objekt. Für andere Exporte stehen Semikolon und Pipe zur Verfügung. Die Zeilenvorschau zeigt die ersten 10 Zeilen, damit du die Aufteilung vor dem Download prüfen kannst."
+      },
+      {
+        "question": "Lädt dieser kostenlose Online-CSV-zu-JSON-Konverter Dateien hoch?",
+        "answer": "Nein. Du kannst CSV online zu JSON konvertieren, ohne etwas hochzuladen: Füge eine .csv-Datei ein oder öffne sie, prüfe die Zeilenvorschau und kopiere oder lade converted.json herunter. Ein Online-CSV-zu-JSON-Konverter wie dieser läuft vollständig in deinem Browser, ohne Konto und ohne serverseitiges Parsen. Für die Gegenrichtung nutze den JSON-zu-CSV-Konverter für Excel."
       }
     ],
     "article": {
