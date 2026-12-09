@@ -181,6 +181,34 @@
     </template>
   </ResizablePanel>
 
+  <!-- Conversion succeeded → optional hand-off to TinyCSV (no CSV data is sent) -->
+  <div
+    v-if="ui.external_cta_primary_url"
+    class="mt-4 rounded-xl border border-surface-200 bg-surface-50 px-4 py-3 dark:border-surface-700 dark:bg-surface-800"
+  >
+    <p class="text-sm font-medium text-surface-900 dark:text-surface-100">{{ ui.external_cta_title }}</p>
+    <p class="mt-1 text-xs text-surface-500 dark:text-surface-400">{{ ui.external_cta_hint }}</p>
+    <div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
+      <a
+        :href="ui.external_cta_primary_url"
+        target="_blank"
+        rel="noopener"
+        class="text-xs text-primary-600 hover:text-primary-700 dark:text-primary-400"
+      >
+        {{ ui.external_cta_primary_label }} ↗
+      </a>
+      <a
+        v-if="ui.external_cta_secondary_url"
+        :href="ui.external_cta_secondary_url"
+        target="_blank"
+        rel="noopener"
+        class="text-xs text-surface-500 hover:text-surface-700 dark:text-surface-400"
+      >
+        {{ ui.external_cta_secondary_label }} ↗
+      </a>
+    </div>
+  </div>
+
   <!-- Over the size limit → Large JSON Explorer -->
   <LargeFileWarning
     :visible="largeFile.visible.value"
