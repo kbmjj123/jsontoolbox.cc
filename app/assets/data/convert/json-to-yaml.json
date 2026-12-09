@@ -148,6 +148,18 @@
       {
         "question": "Is this a free JSON to YAML converter?",
         "answer": "Yes. You can paste or open JSON, generate YAML, and copy or download the output without creating an account."
+      },
+      {
+        "question": "How do I convert JSON to YAML online?",
+        "answer": "Paste your JSON or open a .json file, choose 2-space or 4-space indentation, then copy or download the YAML. This online JSON to YAML converter uses the YAML 1.1 schema, quotes strings that could be misread as booleans or dates, and emits nested objects as mappings and arrays as dash sequences."
+      },
+      {
+        "question": "Is this a free JSON to YAML tool for config files?",
+        "answer": "Yes. This free JSON to YAML tool needs no account and runs in your browser. It is handy for Kubernetes manifests, Docker Compose files, and CI/CD config, but conversion alone does not validate apiVersion, Compose versions, or required fields. JSON to YAML online output does not add comments, because JSON has none."
+      },
+      {
+        "question": "What is the difference between a JSON YAML converter and a JSON to YAML converter?",
+        "answer": "Both names describe the same direction: a JSON YAML converter reads JSON data and writes YAML. The reverse direction needs a YAML to JSON converter. JSON to YAML conversion cannot restore what JSON never had, so the output contains no comments, anchors, aliases, or document markers."
       }
     ],
     "ui": {
@@ -177,14 +189,18 @@
       "title": "JSON 转 YAML 转换器 — 免费在线工具",
       "description": "在线将 JSON 转换为 YAML。整理嵌套对象和数组的格式，选择缩进，复制或下载 YAML 输出。适用于配置文件和开发流程。免费，在浏览器本地完成。",
       "keywords": [
-        "json转yaml",
-        "json转yaml转换器",
-        "转换json为yaml",
-        "json转yaml在线",
-        "在线json转yaml",
-        "免费json转yaml",
-        "json yaml转换器",
-        "json转yaml工具"
+        "JSON 转 YAML",
+        "在线 JSON 转 YAML",
+        "JSON 转 YAML 转换器",
+        "JSON 转 YAML 工具",
+        "免费的 JSON 转 YAML 工具",
+        "JSON 转 YAML 在线转换",
+        "JSON YAML 转换器",
+        "YAML 1.1",
+        "Kubernetes 清单",
+        "Docker Compose",
+        "YAML 转 JSON",
+        "无损"
       ]
     },
     "features": [
@@ -299,6 +315,18 @@
       {
         "question": "这是免费的 JSON 转 YAML 转换器吗？",
         "answer": "是。你可以粘贴或打开 JSON，生成 YAML，并复制或下载输出，无需注册账号。"
+      },
+      {
+        "question": "怎么在线把 JSON 转成 YAML？",
+        "answer": "粘贴 JSON 或打开 .json 文件，选 2 空格或 4 空格缩进，然后复制或下载 YAML。这个在线 JSON 转 YAML 转换器使用 YAML 1.1 规则，会把容易被当成布尔值或日期的字符串加上引号，嵌套对象输出为映射，数组输出为短横线序列。"
+      },
+      {
+        "question": "这个免费的 JSON 转 YAML 工具适合配置文件吗？",
+        "answer": "适合。这个免费的 JSON 转 YAML 工具不用注册，在浏览器本地运行，适合处理 Kubernetes 清单、Docker Compose 和 CI/CD 配置。但转换本身不校验 apiVersion、Compose 版本或必填字段。JSON 转 YAML 在线转换不会加注释，因为 JSON 里本来就没有注释。"
+      },
+      {
+        "question": "JSON YAML 转换器和 JSON 转 YAML 转换器有什么区别？",
+        "answer": "说的是同一个方向：JSON YAML 转换器读入 JSON 数据、写出 YAML。反方向要用 YAML 转 JSON 转换器。两个方向都不是完全无损的：注释、锚点、别名和文档标记无法从一份根本不含这些内容的 JSON 里恢复出来。"
       }
     ],
     "ui": {
@@ -450,6 +478,18 @@
       {
         "question": "Ist dies ein kostenloser JSON-zu-YAML-Konverter?",
         "answer": "Ja. Du kannst JSON einfügen oder öffnen, YAML erzeugen und die Ausgabe kopieren oder herunterladen, ohne ein Konto zu erstellen."
+      },
+      {
+        "question": "Wie konvertiere ich JSON online zu YAML?",
+        "answer": "Füge dein JSON ein oder öffne eine .json-Datei, wähle zwei oder vier Leerzeichen Einrückung und kopiere oder lade das YAML herunter. Dieser Online-JSON-zu-YAML-Konverter nutzt das YAML-1.1-Schema, setzt Strings in Anführungszeichen, die sonst als Boolean oder Datum gelesen würden, und schreibt verschachtelte Objekte als Mappings und Arrays als Listen mit Bindestrich."
+      },
+      {
+        "question": "Eignet sich dieses kostenlose JSON-zu-YAML-Tool für Konfigurationsdateien?",
+        "answer": "Ja. Dieses kostenlose JSON-zu-YAML-Tool braucht kein Konto und läuft lokal im Browser; es passt für Kubernetes-Manifeste, Docker-Compose-Dateien und CI/CD-Konfiguration. Die Konvertierung allein prüft aber weder apiVersion noch Compose-Versionen oder Pflichtfelder. JSON-zu-YAML online fügt keine Kommentare hinzu, weil JSON keine enthält."
+      },
+      {
+        "question": "Worin unterscheiden sich ein JSON-YAML-Konverter und ein JSON-zu-YAML-Konverter?",
+        "answer": "Beide meinen dieselbe Richtung: Ein JSON-YAML-Konverter liest JSON-Daten und schreibt YAML. Für die Gegenrichtung brauchst du einen YAML-zu-JSON-Konverter. Keine der beiden Richtungen ist völlig verlustfrei: Kommentare, Anker, Aliase und Dokumentmarker lassen sich aus JSON nicht wiederherstellen, das sie nie enthalten hat."
       }
     ],
     "ui": {

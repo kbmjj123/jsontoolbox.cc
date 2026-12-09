@@ -25,16 +25,16 @@
       "description": "Compare two JSON documents online with a structural JSON diff. Find added, removed, changed, and type-changed values; sort keys, ignore array order or specific fields, filter by type, and copy or export the result in your browser.",
       "keywords": [
         "json compare",
+        "json comparator",
         "json diff",
-        "compare json",
         "json diff online",
-        "json comparer",
         "json compare online",
+        "compare json",
         "compare json online",
-        "json difference checker",
-        "json type change",
-        "ignore fields json compare",
-        "copy json path diff"
+        "compare json files online",
+        "online json compare",
+        "online json comparator",
+        "json compare tool"
       ]
     },
     "features": [
@@ -174,6 +174,18 @@
       {
         "question": "Is this a free JSON compare tool?",
         "answer": "Yes. You can enter two JSON documents, compare their structure and values, and inspect the differences without creating an account."
+      },
+      {
+        "question": "What is a JSON comparator?",
+        "answer": "A JSON comparator parses two documents as data instead of comparing their text. It walks nested objects and arrays and reports added, removed, changed, and type-changed values with the JSON path of each change. Whitespace and indentation are ignored as formatting, so a minified payload and a formatted payload compare as the same data."
+      },
+      {
+        "question": "How do I compare JSON files online?",
+        "answer": "Paste both documents or open a .json file on each side, then click Compare. This JSON compare online tool runs in your browser, so you can compare JSON online without uploading anything. The result can be filtered by difference type, copied as changed paths, or exported as a .txt report. It works as a JSON compare tool for API responses, config files, and test fixtures."
+      },
+      {
+        "question": "Is this a JSON diff online or an online JSON compare?",
+        "answer": "Both descriptions fit, but the methods differ. A line-based text diff reports changed lines; this online JSON compare is structural and returns a difference list by JSON path instead. An online JSON comparator is the better fit when the same data may be formatted differently, or when you want to sort keys, ignore array order, or skip fields such as timestamps."
       }
     ],
     "ui": {
@@ -217,18 +229,18 @@
       "title": "JSON 比较 — 免费在线 JSON 差异工具",
       "description": "并排比较两个 JSON 文档。高亮显示新增、删除、修改与类型变化的差异，支持排序键名、忽略数组顺序或指定字段、按类型筛选，并可复制或导出结果。免费、100% 客户端处理，无需上传。",
       "keywords": [
-        "json比较",
-        "json差异",
-        "比较json",
-        "在线json比较",
-        "json对比工具",
-        "json diff工具",
-        "比较json在线",
-        "免费json比较",
-        "json差异检查",
-        "json类型变化",
-        "忽略字段比较",
-        "复制json路径"
+        "JSON 比较",
+        "JSON 比较器",
+        "在线 JSON 比较",
+        "在线 JSON 比较工具",
+        "在线比较两个 JSON 文件",
+        "JSON 对比",
+        "JSON diff 工具",
+        "JSON 路径",
+        "类型变化",
+        "在线比较",
+        "结构化比较",
+        "差异列表"
       ]
     },
     "features": [
@@ -368,6 +380,18 @@
       {
         "question": "这是一个免费的 JSON 比较工具吗？",
         "answer": "是的。你可以输入两份 JSON 文档，比较它们的结构和数值，并查看差异，无需注册账号。"
+      },
+      {
+        "question": "什么是 JSON 比较器？",
+        "answer": "JSON 比较器把两份文档当作数据而不是文本来比较。两侧都会先解析，然后递归检查嵌套对象和数组，按 JSON 路径列出新增、删除、修改和类型变化的值。空格和缩进只算格式，不算数据变化，所以压缩过的响应和美化过的响应可以直接在线比较。"
+      },
+      {
+        "question": "怎么在线比较两个 JSON 文件？",
+        "answer": "在两侧粘贴内容或各自打开一个 .json 文件，点「比较」。这个在线 JSON 比较工具完全在浏览器里运行，不用上传数据。结果可以按差异类别筛选，复制所有变化的路径，或导出 .txt 报告。做 API 响应、配置文件和测试数据的 JSON 对比时也是同一套流程。"
+      },
+      {
+        "question": "JSON diff 工具和在线 JSON 比较有什么区别？",
+        "answer": "两种说法指的是同一件事，但做法可能不同。普通的文本 diff 会逐行标红；这里做结构化比较，给出的是按 JSON 路径排列的差异列表，而不是变化的行。在线 JSON 比较更适合数据相同、排版不同的场景；需要忽略键顺序、数组顺序或时间戳这类字段时，在线 JSON 比较器会更顺手。"
       }
     ],
     "ui": {
@@ -412,16 +436,16 @@
       "description": "Vergleiche zwei JSON-Dokumente online mit einem strukturellen JSON-Diff. Finde hinzugefügte, entfernte, geänderte und typgeänderte Werte; sortiere Schlüssel, ignoriere Array-Reihenfolge oder bestimmte Felder, filtere nach Typ und kopiere oder exportiere das Ergebnis in deinem Browser.",
       "keywords": [
         "json compare",
+        "json comparator",
         "json diff",
-        "compare json",
         "json diff online",
-        "json comparer",
         "json compare online",
+        "compare json",
         "compare json online",
-        "json difference checker",
-        "json type change",
-        "ignore fields json compare",
-        "copy json path diff"
+        "compare json files online",
+        "online json compare",
+        "online json comparator",
+        "json compare tool"
       ]
     },
     "features": [
@@ -561,6 +585,18 @@
       {
         "question": "Ist dies ein kostenloses JSON-Vergleichstool?",
         "answer": "Ja. Du kannst zwei JSON-Dokumente eingeben, ihre Struktur und Werte vergleichen und die Unterschiede prüfen, ohne ein Konto zu erstellen."
+      },
+      {
+        "question": "Was ist ein JSON-Comparator?",
+        "answer": "Ein JSON-Comparator vergleicht zwei Dokumente als Daten und nicht als Text. Beide Eingaben werden geparst, dann werden verschachtelte Objekte und Arrays rekursiv geprüft und jede hinzugefügte, entfernte, geänderte oder typveränderte Wert mit ihrem JSON-Pfad gemeldet. Leerzeichen und Einrückung gelten als Formatierung, nicht als Datenänderung."
+      },
+      {
+        "question": "Wie vergleiche ich zwei JSON-Dateien online?",
+        "answer": "Füge auf beiden Seiten Text ein oder öffne jeweils eine .json-Datei und klicke auf Vergleichen. Dieses Online-JSON-Vergleichstool läuft vollständig in deinem Browser, es wird nichts hochgeladen. Das Ergebnis lässt sich nach Differenztyp filtern, als geänderte Pfade kopieren oder als .txt-Bericht exportieren. Für API-Antworten, Konfigurationsdateien und Testdaten ist der Ablauf identisch."
+      },
+      {
+        "question": "Ist ein JSON-Diff-Tool dasselbe wie ein Online-JSON-Vergleich?",
+        "answer": "Beide Begriffe meinen denselben Zweck, aber nicht dieselbe Methode. Ein textbasierter JSON-Diff markiert geänderte Zeilen; dieser Online-JSON-Vergleich arbeitet strukturell und liefert eine Differenzliste nach JSON-Pfad. Das ist besser geeignet, wenn dieselben Daten unterschiedlich formatiert sind. Mit Schlüssel sortieren, Array-Reihenfolge ignorieren und Felder ignorieren lassen sich etwa Zeitstempel ausblenden."
       }
     ],
     "ui": {

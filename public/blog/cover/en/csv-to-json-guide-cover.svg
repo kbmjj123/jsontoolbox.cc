@@ -1,0 +1,272 @@
+<svg
+  width="1200"
+  height="630"
+  viewBox="0 0 1200 630"
+  xmlns="http://www.w3.org/2000/svg"
+  role="img"
+  aria-labelledby="svg-title svg-description"
+>
+  <title id="svg-title">CSV to JSON: Convert Spreadsheet Rows into a JSON Array</title>
+  <desc id="svg-description">
+    A JsonToolBox developer guide cover showing a CSV file with three columns on the left, the parse rules for delimiter, header and value handling in the middle, and the resulting JSON array of objects on the right.
+  </desc>
+
+  <style>
+    :root {
+      --bg-color: #f8fafc;
+      --line-color: #e2e8f0;
+      --brace-color: #0284c7;
+      --title-color: #0f172a;
+      --subtitle-color: #475569;
+      --brand-color: #64748b;
+      --card-bg: #ffffff;
+      --card-border: #e2e8f0;
+      --key-color: #0369a1;
+      --value-color: #334155;
+      --punct-color: #94a3b8;
+      --header-color: #0f766e;
+      --strip-color: #475569;
+    }
+
+    :root.dark {
+      --bg-color: #0f172a;
+      --line-color: #1e293b;
+      --brace-color: #38bdf8;
+      --title-color: #e2e8f0;
+      --subtitle-color: #94a3b8;
+      --brand-color: #94a3b8;
+      --card-bg: #111c33;
+      --card-border: #1e293b;
+      --key-color: #7dd3fc;
+      --value-color: #cbd5e1;
+      --punct-color: #64748b;
+      --header-color: #5eead4;
+      --strip-color: #94a3b8;
+    }
+  </style>
+
+  <defs>
+    <marker id="arrow-blue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 z" fill="#93c5fd" />
+    </marker>
+    <marker id="arrow-teal" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 z" fill="#5eead4" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="var(--bg-color)" />
+
+  <!-- Decorative code-like background lines -->
+  <g fill="var(--line-color)" opacity="0.6">
+    <rect x="72" y="56" width="188" height="14" rx="4" />
+    <rect x="72" y="86" width="140" height="14" rx="4" />
+    <rect x="72" y="116" width="172" height="14" rx="4" />
+
+    <rect x="940" y="56" width="184" height="14" rx="4" />
+    <rect x="986" y="86" width="140" height="14" rx="4" />
+    <rect x="954" y="116" width="170" height="14" rx="4" />
+  </g>
+
+  <!-- Big JSON braces -->
+  <text
+    x="74"
+    y="416"
+    font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+    font-size="190"
+    font-weight="600"
+    fill="var(--brace-color)"
+    opacity="0.18"
+  >{</text>
+  <text
+    x="1000"
+    y="416"
+    font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+    font-size="190"
+    font-weight="600"
+    fill="var(--brace-color)"
+    opacity="0.18"
+  >}</text>
+
+  <!-- Eyebrow -->
+  <text
+    x="600"
+    y="94"
+    text-anchor="middle"
+    font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    font-size="22"
+    font-weight="700"
+    letter-spacing="6"
+    fill="#0284c7"
+  >DATA CONVERSION GUIDE</text>
+
+  <!-- Title -->
+  <text
+    x="600"
+    y="166"
+    text-anchor="middle"
+    font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    font-size="62"
+    font-weight="750"
+    fill="var(--title-color)"
+  >CSV to JSON</text>
+
+  <!-- Subtitle -->
+  <text
+    x="600"
+    y="216"
+    text-anchor="middle"
+    font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    font-size="25"
+    fill="var(--subtitle-color)"
+  >Rows become objects. Headers become keys.</text>
+
+  <!-- Card 1: CSV input -->
+  <g transform="translate(72 270)">
+    <rect x="0" y="0" width="316" height="218" rx="20" fill="var(--card-bg)" stroke="#93c5fd" stroke-width="2" />
+    <rect x="0" y="0" width="316" height="44" rx="20" fill="#eff6ff" />
+    <rect x="0" y="22" width="316" height="22" fill="#eff6ff" />
+    <text
+      x="28"
+      y="29"
+      font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+      font-size="14"
+      font-weight="700"
+      letter-spacing="2"
+      fill="#0369a1"
+    >CSV FILE</text>
+
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17">
+      <text x="28" y="82" fill="var(--key-color)" font-weight="700">name,age,city</text>
+      <text x="28" y="112" fill="var(--value-color)">Alice,30,Paris</text>
+      <text x="28" y="142" fill="var(--value-color)">Bob,25,Berlin</text>
+      <text x="28" y="166" fill="var(--punct-color)" font-size="14">3 lines · 3 columns</text>
+    </g>
+
+    <rect x="28" y="180" width="98" height="26" rx="13" fill="#dbeafe" />
+    <text
+      x="77"
+      y="198"
+      text-anchor="middle"
+      font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+      font-size="13"
+      font-weight="700"
+      fill="#0369a1"
+    >users.csv</text>
+  </g>
+
+  <!-- Arrow 1 -->
+  <path d="M398 356 H432" fill="none" stroke="#93c5fd" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-blue)" />
+  <text
+    x="415"
+    y="338"
+    text-anchor="middle"
+    font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    font-size="13"
+    font-weight="700"
+    fill="var(--brand-color)"
+  >parse</text>
+
+  <!-- Card 2: parse rules -->
+  <g transform="translate(442 270)">
+    <rect x="0" y="0" width="316" height="218" rx="20" fill="var(--card-bg)" stroke="#c4b5fd" stroke-width="2" />
+    <rect x="0" y="0" width="316" height="44" rx="20" fill="#f5f3ff" />
+    <rect x="0" y="22" width="316" height="22" fill="#f5f3ff" />
+    <text
+      x="28"
+      y="29"
+      font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+      font-size="14"
+      font-weight="700"
+      letter-spacing="2"
+      fill="#6d28d9"
+    >PARSE RULES</text>
+
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16">
+      <text x="28" y="82" fill="var(--punct-color)">delimiter</text>
+      <text x="160" y="82" fill="var(--key-color)" font-weight="700">,  ;  \t  |</text>
+      <text x="28" y="112" fill="var(--punct-color)">header</text>
+      <text x="160" y="112" fill="var(--value-color)">first row</text>
+      <text x="28" y="142" fill="var(--punct-color)">values</text>
+      <text x="160" y="142" fill="var(--value-color)">strings</text>
+      <text x="28" y="168" fill="var(--punct-color)">preview</text>
+      <text x="160" y="168" fill="var(--value-color)">10 rows</text>
+    </g>
+
+    <rect x="28" y="180" width="112" height="26" rx="13" fill="#ede9fe" />
+    <text
+      x="84"
+      y="198"
+      text-anchor="middle"
+      font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+      font-size="13"
+      font-weight="700"
+      fill="#6d28d9"
+    >set before export</text>
+  </g>
+
+  <!-- Arrow 2 -->
+  <path d="M768 356 H802" fill="none" stroke="#5eead4" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-teal)" />
+  <text
+    x="785"
+    y="338"
+    text-anchor="middle"
+    font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    font-size="13"
+    font-weight="700"
+    fill="var(--brand-color)"
+  >map</text>
+
+  <!-- Card 3: JSON array -->
+  <g transform="translate(812 270)">
+    <rect x="0" y="0" width="316" height="218" rx="20" fill="var(--card-bg)" stroke="#5eead4" stroke-width="2" />
+    <rect x="0" y="0" width="316" height="44" rx="20" fill="#f0fdfa" />
+    <rect x="0" y="22" width="316" height="22" fill="#f0fdfa" />
+    <text
+      x="28"
+      y="29"
+      font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+      font-size="14"
+      font-weight="700"
+      letter-spacing="2"
+      fill="var(--header-color)"
+    >JSON ARRAY</text>
+
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15">
+      <text x="28" y="78" fill="var(--punct-color)">[</text>
+      <text x="28" y="100" fill="var(--punct-color)">{ <tspan fill="var(--key-color)">"name"</tspan>: <tspan fill="var(--value-color)">"Alice"</tspan>,</text>
+      <text x="48" y="122" fill="var(--key-color)">"age"</text>
+      <text x="96" y="122" fill="var(--punct-color)">: <tspan fill="var(--value-color)">"30"</tspan>,</text>
+      <text x="48" y="144" fill="var(--key-color)">"city"</text>
+      <text x="104" y="144" fill="var(--punct-color)">: <tspan fill="var(--value-color)">"Paris"</tspan> },</text>
+      <text x="28" y="166" fill="var(--punct-color)">{ "name": "Bob", ... } ]</text>
+    </g>
+
+    <rect x="28" y="180" width="128" height="26" rx="13" fill="#ccfbf1" />
+    <text
+      x="92"
+      y="198"
+      text-anchor="middle"
+      font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+      font-size="13"
+      font-weight="700"
+      fill="#0f766e"
+    >converted.json</text>
+  </g>
+
+  <!-- Bottom strip -->
+  <g font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" font-weight="600">
+    <rect x="252" y="524" width="696" height="40" rx="20" fill="#f1f5f9" stroke="var(--card-border)" stroke-width="2" />
+    <text x="600" y="550" text-anchor="middle" fill="var(--strip-color)">One row per object · quoted fields preserved · nothing uploaded</text>
+  </g>
+
+  <!-- Brand / site name -->
+  <text
+    x="600"
+    y="600"
+    text-anchor="middle"
+    font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    font-size="18"
+    fill="var(--brand-color)"
+  >JsonToolBox · Developer Guide</text>
+</svg>

@@ -56,19 +56,18 @@
       "description": "Validate JSON data against JSON Schema online. Check structure, data types, required fields, and constraints. Get detailed error messages with paths. Free, 100% client-side, no upload required.",
       "keywords": [
         "json schema validator",
-        "validate json against schema",
-        "json schema validation",
         "json schema validator online",
-        "validate json schema",
+        "online json schema validator",
+        "check json schema",
+        "verify json schema",
+        "json schema validation",
+        "json schema validation online",
         "json schema check",
-        "json schema test",
+        "json schema checker",
         "schema validation tool",
-        "json validator schema",
         "online schema validator",
         "free json schema validator",
-        "json schema validation online",
-        "validate json with schema",
-        "json schema checker"
+        "validate json against schema"
       ]
     },
     "features": [
@@ -167,6 +166,18 @@
       {
         "question": "Is this a free JSON Schema validator?",
         "answer": "Yes. This is a free online JSON Schema validator for checking JSON data against a schema. You can validate structure, types, and constraints without creating an account or uploading files."
+      },
+      {
+        "question": "How do I check a JSON Schema online?",
+        "answer": "Paste your data on the left and the schema on the right, then click Validate. This online JSON Schema validator runs Ajv in your browser and reports every error with a path and a message, so you can check JSON Schema rules without sending files anywhere. To verify JSON Schema rules or validate JSON against schema constraints, the same two fields are all you need."
+      },
+      {
+        "question": "What is a schema validation tool checking for?",
+        "answer": "A schema validation tool checks types, required fields, string patterns and lengths, number ranges, array sizes, and enum values. JSON Schema validation here uses Draft 7. It is not the same as a syntax check: a JSON Schema checker first needs well-formed JSON, then applies the constraints you wrote."
+      },
+      {
+        "question": "Can I use a free JSON Schema validator online without an account?",
+        "answer": "Yes. A free JSON Schema validator online needs no signup: paste or open both files, validate, then copy the result or download it as a JSON file. JSON Schema validation online stays in your browser, and an online schema validator is most useful for API payloads, config files, and data contracts."
       }
     ],
     "article": {
@@ -214,20 +225,20 @@
       "title": "JSON Schema 验证器 — 免费在线工具",
       "description": "在线根据 JSON Schema 验证 JSON 数据。检查结构、数据类型、必填字段和约束条件，提供带路径的详细错误信息。免费、100% 客户端处理，无需上传文件。",
       "keywords": [
-        "json schema验证",
-        "json schema验证器",
-        "根据schema验证json",
-        "在线json schema验证",
-        "json schema检查",
-        "json schema测试",
-        "schema验证工具",
-        "json验证器schema",
-        "在线schema验证器",
-        "json schema验证在线",
-        "免费json schema验证",
-        "json schema在线验证",
-        "json数据结构验证",
-        "json schema校验工具"
+        "JSON Schema 验证器",
+        "在线 JSON Schema 验证器",
+        "在线 JSON Schema 验证",
+        "免费在线 JSON Schema 验证器",
+        "检查 JSON Schema",
+        "验证 JSON Schema 规则",
+        "按 schema 校验 JSON 数据",
+        "schema 验证工具",
+        "JSON Schema 校验",
+        "JSON Schema 在线校验",
+        "JSON Schema 检查器",
+        "JSON Schema 检查",
+        "Draft 7",
+        "在线 schema 验证"
       ]
     },
     "features": [
@@ -326,6 +337,18 @@
       {
         "question": "这是一个免费的 JSON Schema 验证器吗？",
         "answer": "是的。这是一个免费的在线 JSON Schema 验证器，用于检查 JSON 数据是否符合 Schema。你可以验证结构、类型和约束，无需注册账号或上传文件。"
+      },
+      {
+        "question": "怎么在线检查 JSON Schema？",
+        "answer": "左侧粘贴 JSON 数据，右侧粘贴 JSON Schema，点「验证」。这个在线 JSON Schema 验证器在浏览器里运行 Ajv，按路径和错误信息列出每一条不符合项，所以检查 JSON Schema 规则不需要上传文件。想验证 JSON Schema 规则、或按 schema 校验 JSON 数据，用的都是这两个输入框。"
+      },
+      {
+        "question": "schema 验证工具会检查哪些内容？",
+        "answer": "schema 验证工具会检查数据类型、必填字段、字符串格式与长度、数值范围、数组长度和枚举值。这里的 JSON Schema 校验支持 Draft 7。它和语法检查不是一回事：JSON Schema 检查器先要求 JSON 本身合法，再套用你写的约束条件。"
+      },
+      {
+        "question": "免费在线 JSON Schema 验证器需要注册吗？",
+        "answer": "不需要。这个免费的在线 JSON Schema 验证器打开就能用：粘贴或打开两个文件，验证后可以复制结果，也可以下载成 JSON 文件。JSON Schema 在线校验全程在浏览器本地完成，在线 schema 验证最适合 API 载荷、配置文件和数据契约。"
       }
     ],
     "article": {
@@ -374,19 +397,18 @@
       "description": "Validiere JSON-Daten online gegen JSON Schema. Prüfe Struktur, Datentypen, Pflichtfelder und Einschränkungen. Erhalte detaillierte Fehlermeldungen mit Pfaden. Kostenlos, 100 % clientseitig, ohne Upload.",
       "keywords": [
         "json schema validator",
-        "validate json against schema",
-        "json schema validation",
         "json schema validator online",
-        "validate json schema",
+        "online json schema validator",
+        "check json schema",
+        "verify json schema",
+        "json schema validation",
+        "json schema validation online",
         "json schema check",
-        "json schema test",
+        "json schema checker",
         "schema validation tool",
-        "json validator schema",
         "online schema validator",
         "free json schema validator",
-        "json schema validation online",
-        "validate json with schema",
-        "json schema checker"
+        "validate json against schema"
       ]
     },
     "features": [
@@ -485,6 +507,18 @@
       {
         "question": "Ist dies ein kostenloser JSON-Schema-Validator?",
         "answer": "Ja. Dies ist ein kostenloser Online-JSON-Schema-Validator zum Prüfen von JSON-Daten gegen ein Schema. Du kannst Struktur, Typen und Einschränkungen validieren, ohne ein Konto zu erstellen oder Dateien hochzuladen."
+      },
+      {
+        "question": "Wie prüfe ich ein JSON Schema online?",
+        "answer": "Füge links deine JSON-Daten und rechts das JSON Schema ein und klicke auf Validieren. Dieser Online-JSON-Schema-Validator nutzt Ajv im Browser und meldet jeden Fehler mit Pfad und Beschreibung. Um JSON-Schema-Regeln zu prüfen oder JSON-Daten gegen ein Schema zu validieren, genügen diese beiden Felder; es wird nichts hochgeladen."
+      },
+      {
+        "question": "Was prüft ein Schema-Validierungstool?",
+        "answer": "Ein Schema-Validierungstool prüft Datentypen, Pflichtfelder, String-Muster und -Längen, Zahlenbereiche, Array-Längen und Enum-Werte. Die JSON-Schema-Validierung hier unterstützt Draft 7. Sie ist keine Syntaxprüfung: Ein JSON-Schema-Checker setzt wohlgeformtes JSON voraus und wendet dann deine Constraints an."
+      },
+      {
+        "question": "Braucht ein kostenloser JSON-Schema-Validator online ein Konto?",
+        "answer": "Nein. Ein kostenloser Online-JSON-Schema-Validator funktioniert ohne Anmeldung: Füge beide Dateien ein oder öffne sie, validiere, und kopiere das Ergebnis oder lade es als JSON-Datei herunter. Die JSON-Schema-Validierung online bleibt in deinem Browser; ein Online-Schema-Validator ist besonders nützlich für API-Payloads, Konfigurationsdateien und Datenverträge."
       }
     ],
     "article": {

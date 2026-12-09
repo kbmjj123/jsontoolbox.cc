@@ -28,7 +28,7 @@
   ],
   "en": {
     "name": "JSON Editor",
-    "description": "Edit, validate, format, and minify JSON online in your browser. Paste or open a JSON file, make changes in a syntax-highlighted editor, and copy or download the result without an account.",
+    "description": "Edit, format, and validate JSON online in a free browser-based editor. Paste or open a .json file, change values with live syntax checks, then copy or download — no account, no upload.",
     "ui": {
       "label_input": "JSON Editor",
       "label_output": "Formatted JSON",
@@ -53,8 +53,8 @@
       "trustHtml": "Runs in your browser. Your JSON is not uploaded by this tool."
     },
     "meta": {
-      "title": "JSON Editor Online – Edit, Format and Validate JSON in Your Browser",
-      "description": "An online JSON editor for editing, formatting and validating JSON in your browser. Paste or open a JSON file, pretty-print or minify it, check syntax with line and column errors, then copy or download the result — no account, and no server upload.",
+      "title": "JSON Editor Online – Free, No Upload, Edit & Format JSON",
+      "description": "Free online JSON editor to edit, format and validate JSON files. Paste or open a .json file, see syntax errors by line and column, then copy or download — no upload, no account.",
       "keywords": [
         "json editor",
         "online json editor",
@@ -69,7 +69,12 @@
         "pretty print json",
         "format json online",
         "validate json online",
-        "json formatter and validator"
+        "json formatter and validator",
+        "json editor online",
+        "edit json file",
+        "edit json files",
+        "json file editor online",
+        "how to edit json files"
       ]
     },
     "features": [
@@ -241,6 +246,18 @@
       {
         "question": "What does the Share button do with my JSON?",
         "answer": "Share is optional and runs entirely in your browser: it compresses your document and encodes it into the link itself as a URL fragment (#share=...). Nothing is uploaded to a server, but anyone who opens that link can decode the JSON, and the link may be stored in browser history or chat logs — so never share passwords, tokens, or personal data. Documents that would make the link too long are refused, and you are offered a download instead."
+      },
+      {
+        "question": "How to edit JSON files in your browser?",
+        "answer": "Paste the contents of a .json file or open one from your device, change the values you need, and check the live syntax status before copying or downloading the result. The editor handles everyday documents up to 5 MB; above that it offers a hand-off to the Large JSON Explorer. Keep a backup of the original before replacing it."
+      },
+      {
+        "question": "How do I use a JSON editor online?",
+        "answer": "Open this page, paste your JSON or load a .json file, and edit in the syntax-highlighted panel. Validate reports any syntax error with its line and column; then choose two-space, four-space or minified formatting and copy or download. Everything runs in your browser, with no upload and no account."
+      },
+      {
+        "question": "Looking for a JSON file editor online?",
+        "answer": "This page works as one: open a local .json file, inspect the structure in the formatted text, tree or table views, then download the edited file. It fits configuration files, API responses and small test fixtures; very large exports are better handled in the Large JSON Explorer."
       }
     ],
     "article": {
@@ -250,7 +267,7 @@
   },
   "zh": {
     "name": "JSON 编辑器",
-    "description": "在浏览器里在线编辑 JSON：粘贴或打开 .json 文件，在带语法高亮的编辑器中修改内容，实时校验语法，按需格式化或压缩，然后复制或下载结果。适用于 API 响应、配置文件、测试数据和日常 JSON 文档，无需安装软件或注册账号。",
+    "description": "在浏览器里免费在线编辑、格式化和校验 JSON。粘贴或打开 .json 文件，边改值边看实时语法校验，改完复制或下载——无需注册，数据不上传。",
     "ui": {
       "label_input": "JSON 编辑器",
       "label_output": "格式化后的 JSON",
@@ -275,8 +292,8 @@
       "trustHtml": "在你的浏览器中运行。你的 JSON不会被本工具上传。"
     },
     "meta": {
-      "title": "JSON 编辑器、格式化器与验证器 — 在线编辑、格式化与校验 JSON",
-      "description": "在一个浏览器端编辑器里编辑、格式化并校验 JSON。粘贴或打开 JSON 文件，美化或压缩输出，按行号列号定位语法错误，然后复制或下载结果，无需注册账号，也不会上传文件。",
+      "title": "在线 JSON 编辑器 — 免费编辑、格式化与校验，无需上传",
+      "description": "免费在线 JSON 编辑器：粘贴或打开 .json 文件，边改边校验语法，按行号列号定位错误，然后格式化、压缩、复制或下载。全部在浏览器本地完成，不上传数据，也无需注册。",
       "keywords": [
         "json 编辑器",
         "在线 json 编辑器",
@@ -463,6 +480,18 @@
       {
         "question": "「分享」按钮会对我的 JSON 做什么？",
         "answer": "分享是可选的，而且完全在你的浏览器里完成：它会把文档压缩后编码进链接本身（URL 片段 #share=...），不会上传到服务器。但拿到链接的人都能解码出这份 JSON，链接也可能被存进浏览器历史或聊天记录，所以不要分享包含密码、令牌或个人数据的文档。会让链接过长的文档会被拒绝，此时改为提供下载。"
+      },
+      {
+        "question": "怎么在浏览器里编辑 JSON 文件？",
+        "answer": "粘贴 .json 文件的内容，或直接从设备打开文件，改完值后看实时语法状态，再复制或下载。编辑器面向 5 MB 以内的日常文档；超过后会提示你转交给「大文件 JSON / NDJSON 浏览器」。替换原文件前记得留一份备份。"
+      },
+      {
+        "question": "在线 JSON 编辑器怎么用？",
+        "answer": "打开这个页面，粘贴 JSON 或载入 .json 文件，在带语法高亮的面板里修改。点「验证」会给出语法错误的行号和列号，再选 2 空格、4 空格或压缩格式，最后复制或下载。全部在浏览器本地完成，不用上传，也不用注册。"
+      },
+      {
+        "question": "想找能打开本地文件的在线 JSON 编辑器？",
+        "answer": "这个页面就可以：打开本地 .json 文件，用格式化文本、树形或表格视图查看结构，改完再下载。适合配置文件、API 响应和体积不大的测试数据；特别大的导出文件更适合用「大文件 JSON / NDJSON 浏览器」。"
       }
     ],
     "article": {
@@ -472,7 +501,7 @@
   },
   "de": {
     "name": "JSON-Editor",
-    "description": "Bearbeite, validiere, formatiere und minimiere JSON online in deinem Browser. Füge eine JSON-Datei ein oder öffne sie, nimm Änderungen in einem syntaxmarkierten Editor vor und kopiere oder lade das Ergebnis ohne Konto herunter.",
+    "description": "Bearbeite, formatiere und validiere JSON kostenlos online in deinem Browser. Füge eine .json-Datei ein oder öffne sie, ändere Werte mit Live-Syntaxprüfung und kopiere oder lade das Ergebnis herunter — ohne Konto, ohne Upload.",
     "ui": {
       "label_input": "JSON-Editor",
       "label_output": "Formatiertes JSON",
@@ -497,8 +526,8 @@
       "trustHtml": "Läuft in deinem Browser. Dein JSON wird von diesem Tool nicht hochgeladen."
     },
     "meta": {
-      "title": "JSON-Editor online – JSON in deinem Browser bearbeiten, formatieren und validieren",
-      "description": "Ein Online-JSON-Editor zum Bearbeiten, Formatieren und Validieren von JSON in deinem Browser. Füge eine JSON-Datei ein oder öffne sie, formatiere oder minimiere sie, prüfe die Syntax mit Zeilen- und Spaltenfehlern und kopiere oder lade das Ergebnis herunter — ohne Konto und ohne Server-Upload.",
+      "title": "JSON-Editor online – kostenlos bearbeiten & formatieren",
+      "description": "Kostenloser JSON-Editor online: .json-Datei einfügen oder öffnen, Werte ändern, Syntaxfehler mit Zeile und Spalte sehen, dann formatieren, kopieren oder herunterladen — ohne Upload, ohne Konto.",
       "keywords": [
         "json editor",
         "online json editor",
@@ -513,7 +542,12 @@
         "pretty print json",
         "format json online",
         "validate json online",
-        "json formatter and validator"
+        "json formatter and validator",
+        "json editor online",
+        "edit json file",
+        "edit json files",
+        "json file editor online",
+        "how to edit json files"
       ]
     },
     "features": [
@@ -685,6 +719,18 @@
       {
         "question": "Was macht die Schaltfläche „Teilen“ mit meinem JSON?",
         "answer": "„Teilen“ ist optional und läuft vollständig in deinem Browser: Es komprimiert dein Dokument und kodiert es als URL-Fragment (#share=...) direkt in den Link. Nichts wird auf einen Server hochgeladen, aber jeder, der diesen Link öffnet, kann das JSON dekodieren, und der Link wird möglicherweise im Browserverlauf oder in Chat-Protokollen gespeichert — teile daher niemals Passwörter, Tokens oder personenbezogene Daten. Dokumente, die den Link zu lang machen würden, werden abgelehnt und stattdessen wird dir ein Download angeboten."
+      },
+      {
+        "question": "Wie bearbeite ich JSON-Dateien im Browser?",
+        "answer": "Füge den Inhalt einer .json-Datei ein oder öffne eine Datei von deinem Gerät, ändere die Werte und prüfe den Live-Syntaxstatus, bevor du das Ergebnis kopierst oder herunterlädst. Der Editor ist für alltägliche Dokumente bis 5 MB ausgelegt; darüber bietet er dir die Übergabe an den Large JSON Explorer an. Bewahre vor dem Ersetzen eine Sicherung der Originaldatei auf."
+      },
+      {
+        "question": "Wie nutze ich einen JSON-Editor online?",
+        "answer": "Öffne diese Seite, füge dein JSON ein oder lade eine .json-Datei und bearbeite sie im syntaxmarkierten Bereich. Validieren meldet Syntaxfehler mit Zeile und Spalte; danach wählst du zwei oder vier Leerzeichen bzw. die minimierte Ausgabe und kopierst oder lädst das Ergebnis herunter. Alles läuft in deinem Browser — ohne Upload und ohne Konto."
+      },
+      {
+        "question": "Sie suchen einen JSON-Datei-Editor online?",
+        "answer": "Diese Seite erfüllt genau das: Öffne eine lokale .json-Datei, prüfe die Struktur in der formatierten Text-, Baum- oder Tabellenansicht und lade die bearbeitete Datei herunter. Das passt für Konfigurationsdateien, API-Antworten und kleinere Test-Fixtures; sehr große Exporte behandelt besser der Large JSON Explorer."
       }
     ],
     "article": {
